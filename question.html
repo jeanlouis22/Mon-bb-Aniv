@@ -1,65 +1,349 @@
 
+
 <!DOCTYPE html>
+
 <html lang="fr">
+
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#180b18">
+
   <title>Une question pour toi ❤️</title>
+
   <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    .question-card {
+
+      width: 100%;
+
+      max-width: 440px;
+
+      margin: auto;
+
+      text-align: center;
+
+      animation: appear 1s ease both;
+
+    }
+
+    .question-photo {
+
+      width: 145px;
+
+      height: 145px;
+
+      object-fit: cover;
+
+      border-radius: 50%;
+
+      padding: 5px;
+
+      border: 2px solid var(--pink);
+
+      box-shadow: 0 0 35px #d85b9155;
+
+      margin-bottom: 25px;
+
+    }
+
+    .question-title {
+
+      font-family: 'Playfair Display', serif;
+
+      font-size: clamp(36px, 9vw, 48px);
+
+      line-height: 1.2;
+
+      margin: 15px 0;
+
+    }
+
+    .question-title span {
+
+      color: var(--pink);
+
+      font-style: italic;
+
+    }
+
+    .question-description {
+
+      color: var(--muted);
+
+      font-size: 14px;
+
+      line-height: 1.8;
+
+      margin-bottom: 28px;
+
+    }
+
+    .reveal {
+
+      display: none;
+
+      animation: appear 1s ease both;
+
+      margin-top: 30px;
+
+    }
+
+    .reveal.show {
+
+      display: block;
+
+    }
+
+    .reveal h2 {
+
+      font-family: 'Playfair Display', serif;
+
+      color: #ffc1dc;
+
+      font-size: clamp(27px, 7vw, 36px);
+
+      line-height: 1.3;
+
+      margin-bottom: 15px;
+
+      text-shadow: 0 0 20px #e75b9c66;
+
+    }
+
+    .gift-button {
+
+      border: none;
+
+      background: transparent;
+
+      cursor: pointer;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      margin: 20px auto;
+
+      color: white;
+
+      font-family: inherit;
+
+      font-size: 13px;
+
+      gap: 10px;
+
+    }
+
+    .gift-icon {
+
+      font-size: 85px;
+
+      display: block;
+
+      filter: drop-shadow(0 0 18px #f28ab8);
+
+      animation: giftBounce 1.5s ease-in-out infinite;
+
+    }
+
+    .gift-button:hover .gift-icon {
+
+      transform: scale(1.2) rotate(-8deg);
+
+    }
+
+    .gift-caption {
+
+      color: var(--pink);
+
+      letter-spacing: 2px;
+
+      font-weight: 700;
+
+    }
+
+    .heart-message {
+
+      color: #eab5cf;
+
+      font-size: 13px;
+
+      margin-top: 20px;
+
+    }
+
+    .sparkle {
+
+      color: var(--gold);
+
+      font-size: 22px;
+
+      animation: twinkle 2s infinite alternate;
+
+    }
+
+    @keyframes giftBounce {
+
+      0%, 100% { transform: translateY(0) scale(1); }
+
+      50% { transform: translateY(-12px) scale(1.06); }
+
+    }
+
+  </style>
+
 </head>
 
-<body>
+<body class="home-page">
 
   <div class="background">
+
     <div class="stars"></div>
+
+    <div class="glow glow-one"></div>
+
+    <div class="glow glow-two"></div>
+
   </div>
 
-  <main class="container">
+  <main class="question-card">
 
-    <div class="badge">♥ JUSTE ENTRE NOUS ♥</div>
+    <div class="badge">
 
-    <div class="heart-animation">♥</div>
+      <span>✦</span> UNE PETITE QUESTION <span>✦</span>
 
-    <h1>
-      Une dernière<br>
-      <span>petite question…</span>
+    </div>
+
+    <div>
+
+      <img
+
+        src="auriane.jpeg"
+
+        alt="Une personne spéciale"
+
+        class="question-photo"
+
+      >
+
+    </div>
+
+    <p class="eyebrow">Avant de continuer...</p>
+
+    <h1 class="question-title">
+
+      Si tu <span>m'aimes ?</span> 🥺
+
     </h1>
 
-    <p class="subtitle">
-      Tape ici si tu m'aimes ? 🥹❤️
+    <p class="question-description">
+
+      J'ai quelque chose à te montrer...
+
+      Mais avant, j'aimerais que tu répondes
+
+      à une petite question. 🤭❤️
+
     </p>
 
-    <button class="main-button" onclick="reveal()">
-      Évidemment, mon bb ❤️
+    <button class="main-button" id="loveButton" onclick="revealSurprise()">
+
+      Si tu m'aimes, tape ici ❤️
+
+      <span>→</span>
+
     </button>
 
-    <div id="surprise" class="surprise">
-      <h2>Chyenn là… 😭❤️</h2>
-      <p>C'est ton anniversaire ! 🎂🥳</p>
+    <section class="reveal" id="surprise">
 
-      <p class="gift-text">
-        J'ai une petite surprise rien que pour toi…
+      <div class="sparkle">✦ ✧ ✦</div>
+
+      <h2>
+
+        CHYENN LÀ,<br>
+
+        C'EST TON ANNIVERSAIRE ! 😭❤️
+
+      </h2>
+
+      <p class="question-description">
+
+        AHAHA ! Tu pensais que j'avais oublié ? 😭😂
+
+        Aujourd'hui, le monde célèbre une personne
+
+        vraiment spéciale. Et cette surprise est pour toi,
+
+        mon Akissi. ❤️💍
+
       </p>
 
-      <a href="cadeau.html" class="gift-link">
-        🎁 Ouvrir mon cadeau
-      </a>
-    </div>
+      <p class="heart-message">
+
+        J'ai préparé quelque chose rien que pour toi...
+
+      </p>
+
+      <button class="gift-button" onclick="openGift()">
+
+        <span class="gift-icon">🎁</span>
+
+        <span class="gift-caption">OUVRE TON CADEAU</span>
+
+        <span>Une surprise t'attend, mon amour ❤️</span>
+
+      </button>
+
+      <div class="sparkle">♥ ♥ ♥</div>
+
+    </section>
+
+    <p class="signature">Made with love, just for you ♥</p>
 
   </main>
 
   <script>
-    function reveal() {
+
+    function revealSurprise() {
+
       const surprise = document.getElementById("surprise");
 
-      surprise.style.display = "block";
+      const button = document.getElementById("loveButton");
 
-      surprise.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-      });
+      button.style.display = "none";
+
+      surprise.classList.add("show");
+
+      setTimeout(() => {
+
+        surprise.scrollIntoView({
+
+          behavior: "smooth",
+
+          block: "center"
+
+        });
+
+      }, 150);
+
     }
+
+    function openGift() {
+
+      window.location.href = "cadeau.html";
+
+    }
+
   </script>
 
 </body>
+
 </html>
