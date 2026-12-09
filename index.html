@@ -1,75 +1,66 @@
+
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Une surprise pour toi ❤️</title>
-
+  <meta name="theme-color" content="#180b18">
+  <title>Une petite surprise ❤️</title>
   <link rel="stylesheet" href="style.css">
-
 </head>
 
-<body>
+<body class="home-page">
 
   <div class="background">
-
     <div class="stars"></div>
-
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
   </div>
 
   <main class="container">
 
-    <div class="badge">♥ UNE PETITE SURPRISE ♥</div>
-
-    <div class="photo-container">
-
-      <img src="auriane.jpeg" alt="Une personne spéciale">
-
+    <div class="badge">
+      <span>✦</span> JUSTE POUR TOI <span>✦</span>
     </div>
 
+    <div class="photo-container">
+      <img
+        src="auriane.jpeg"
+        alt="Une personne spéciale"
+        class="hero-photo"
+      >
+      <div class="photo-heart">♥</div>
+    </div>
+
+    <p class="eyebrow">J'ai une petite question pour toi...</p>
+
     <h1>
-
-      Toi, c'est ton<br>
-
+      Toi, c'est ton
       <span>anniversaire ?</span>
-
     </h1>
 
     <p class="subtitle">
-
       C'est bien pour toi ? 🤭❤️
-
     </p>
 
     <button class="main-button" onclick="nextPage()">
-
-      Découvrir <span>→</span>
-
+      Découvrir la suite
+      <span>→</span>
     </button>
 
     <p class="bottom-text">
-
-      Psst… une petite surprise t'attend 💌
-
+      Psst... ne pars pas, quelque chose t'attend 💌
     </p>
+
+    <div class="signature">Made with love ♥</div>
 
   </main>
 
   <script>
-
     function nextPage() {
-
       window.location.href = "question.html";
-
     }
-
   </script>
 
 </body>
-
 </html>
