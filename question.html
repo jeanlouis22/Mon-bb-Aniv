@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Une question pour toi ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="background">
+    <div class="stars"></div>
+  </div>
+
+  <main class="container">
+
+    <div class="badge">♥ JUSTE ENTRE NOUS ♥</div>
+
+    <div class="heart-animation">♥</div>
+
+    <h1>
+      Une dernière<br>
+      <span>petite question…</span>
+    </h1>
+
+    <p class="subtitle">
+      Tape ici si tu m'aimes ? 🥹❤️
+    </p>
+
+    <button class="main-button" onclick="reveal()">
+      Évidemment, mon bb ❤️
+    </button>
+
+    <div id="surprise" class="surprise">
+      <h2>Chyenn là… 😭❤️</h2>
+      <p>C'est ton anniversaire ! 🎂🥳</p>
+
+      <p class="gift-text">
+        J'ai une petite surprise rien que pour toi…
+      </p>
+
+      <a href="cadeau.html" class="gift-link">
+        🎁 Ouvrir mon cadeau
+      </a>
+    </div>
+
+  </main>
+
+  <script>
+    function reveal() {
+      const surprise = document.getElementById("surprise");
+
+      surprise.style.display = "block";
+
+      surprise.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+  </script>
+
+</body>
+</html>
