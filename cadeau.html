@@ -1,0 +1,819 @@
+
+
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#170b17">
+
+<title>Pour Auriane ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.gift-page {
+
+  background: #170b17;
+
+  color: #fff7fb;
+
+  min-height: 100vh;
+
+}
+
+.hero {
+
+  padding: 65px 18px 35px;
+
+  text-align: center;
+
+  position: relative;
+
+}
+
+.crown {
+
+  color: #e8c58b;
+
+  letter-spacing: 5px;
+
+  font-size: 12px;
+
+}
+
+.hero h1 {
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: clamp(37px, 10vw, 55px);
+
+  margin: 20px 0 10px;
+
+  color: #f6b5d1;
+
+}
+
+.hero p {
+
+  color: #d8b9ca;
+
+  font-size: 13px;
+
+  letter-spacing: 1px;
+
+}
+
+.photo-gallery {
+
+  width: 100%;
+
+  max-width: 450px;
+
+  margin: 25px auto;
+
+  padding: 0 20px;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 13px;
+
+  align-items: center;
+
+}
+
+.photo-frame {
+
+  background: linear-gradient(145deg,#f6c2d9,#9b416e,#e8c58b);
+
+  padding: 5px;
+
+  border-radius: 110px 110px 22px 22px;
+
+  box-shadow: 0 12px 35px #d85b9133;
+
+  animation: photoFloat 5s ease-in-out infinite;
+
+}
+
+.photo-frame:nth-child(2) {
+
+  margin-top: 35px;
+
+  animation-delay: 1s;
+
+}
+
+.photo-frame img {
+
+  width: 100%;
+
+  height: 225px;
+
+  object-fit: cover;
+
+  border-radius: 106px 106px 18px 18px;
+
+  display: block;
+
+}
+
+.photo-frame:nth-child(2) img {
+
+  height: 185px;
+
+}
+
+.fav-label {
+
+  text-align: center;
+
+  color: #f3a5c7;
+
+  font-family: 'Playfair Display',serif;
+
+  font-size: 21px;
+
+  margin: 25px 0;
+
+}
+
+.music-box {
+
+  width: calc(100% - 36px);
+
+  max-width: 390px;
+
+  margin: 30px auto;
+
+  padding: 19px;
+
+  border: 1px solid #d85b914d;
+
+  border-radius: 20px;
+
+  background: #ffffff08;
+
+  text-align: center;
+
+}
+
+.music-box p {
+
+  color: #d5b5c8;
+
+  font-size: 12px;
+
+  margin-bottom: 12px;
+
+}
+
+.music-button {
+
+  border: 1px solid #e99cbe;
+
+  color: #f6c5db;
+
+  background: #d85b9120;
+
+  border-radius: 30px;
+
+  padding: 11px 22px;
+
+  font-family: inherit;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+}
+
+.letter {
+
+  width: calc(100% - 30px);
+
+  max-width: 650px;
+
+  margin: 45px auto;
+
+  padding: 25px 19px;
+
+  border: 1px solid #d99cba66;
+
+  border-radius: 25px;
+
+  background:
+
+    linear-gradient(145deg,#321a2d,#211320 60%,#321a2d);
+
+  box-shadow: 0 20px 60px #00000055;
+
+  position: relative;
+
+  overflow: hidden;
+
+}
+
+.letter::before {
+
+  content: "♥";
+
+  position: absolute;
+
+  top: -25px;
+
+  right: 5px;
+
+  font-size: 110px;
+
+  color: #ffffff08;
+
+}
+
+.letter-heading {
+
+  text-align: center;
+
+  color: #f6b5d1;
+
+  font-family: 'Playfair Display',serif;
+
+  font-size: 30px;
+
+  margin-bottom: 10px;
+
+}
+
+.letter-subtitle {
+
+  text-align: center;
+
+  color: #d9b6c9;
+
+  font-size: 12px;
+
+  margin-bottom: 30px;
+
+}
+
+.letter-content {
+
+  position: relative;
+
+  z-index: 1;
+
+}
+
+.letter-content p {
+
+  color: #f2dce7;
+
+  font-size: 14px;
+
+  line-height: 2;
+
+  margin-bottom: 23px;
+
+  white-space: normal;
+
+  overflow-wrap: anywhere;
+
+}
+
+.letter-content .final-love {
+
+  text-align: center;
+
+  color: #f7b6d3;
+
+  font-family: 'Playfair Display',serif;
+
+  font-size: 23px;
+
+  line-height: 1.8;
+
+}
+
+.divider-love {
+
+  text-align: center;
+
+  color: #e8c58b;
+
+  letter-spacing: 8px;
+
+  margin: 25px 0;
+
+}
+
+.kiss-section {
+
+  text-align: center;
+
+  padding: 45px 15px 65px;
+
+}
+
+.kiss-section h2 {
+
+  font-family: 'Playfair Display',serif;
+
+  color: #f6b5d1;
+
+  font-size: 34px;
+
+}
+
+.kiss-section p {
+
+  color: #d9b9ca;
+
+  margin: 12px 0 25px;
+
+  font-size: 13px;
+
+}
+
+.kiss-button {
+
+  background: linear-gradient(110deg,#f6b5d1,#d85b91);
+
+  color: #39162b;
+
+  border: none;
+
+  border-radius: 40px;
+
+  padding: 16px 32px;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 30px #d85b9155;
+
+}
+
+.kiss-area {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 10;
+
+  pointer-events: none;
+
+  overflow: hidden;
+
+}
+
+.flying-kiss {
+
+  position: absolute;
+
+  bottom: 0;
+
+  font-size: 34px;
+
+  animation: kissFly 3s ease-out forwards;
+
+}
+
+.kiss-message {
+
+  position: fixed;
+
+  z-index: 12;
+
+  top: 42%;
+
+  left: 50%;
+
+  transform: translate(-50%,-50%);
+
+  width: 85%;
+
+  text-align: center;
+
+  color: #fff;
+
+  font-family: 'Playfair Display',serif;
+
+  font-size: 38px;
+
+  text-shadow: 0 0 25px #ff5ca7;
+
+  animation: appear 1s ease both;
+
+  pointer-events: none;
+
+}
+
+.footer {
+
+  text-align: center;
+
+  color: #a98b9c;
+
+  padding: 25px;
+
+  font-size: 12px;
+
+}
+
+@keyframes kissFly {
+
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+
+  100% { transform: translateY(-100vh) rotate(35deg); opacity: 0; }
+
+}
+
+@media(max-width:380px) {
+
+  .photo-frame img { height: 190px; }
+
+  .photo-frame:nth-child(2) img { height: 155px; }
+
+  .letter { padding: 22px 15px; }
+
+  .letter-content p { font-size: 13px; }
+
+}
+
+</style>
+
+</head>
+
+<body class="gift-page">
+
+<div class="background">
+
+  <div class="stars"></div>
+
+  <div class="glow glow-one"></div>
+
+  <div class="glow glow-two"></div>
+
+</div>
+
+<header class="hero">
+
+  <div class="crown">✦ UNE PERSONNE EXCEPTIONNELLE ✦</div>
+
+  <h1>Happy Birthday<br>Auriane ❤️</h1>
+
+  <p>10 DÉCEMBRE · TON JOUR SPÉCIAL</p>
+
+</header>
+
+<section class="photo-gallery">
+
+  <div class="photo-frame">
+
+    <img src="auriane.jpeg" alt="Auriane">
+
+  </div>
+
+  <div class="photo-frame">
+
+    <img src="auriane2.jpeg" alt="Auriane">
+
+  </div>
+
+</section>
+
+<div class="fav-label">Fav de ma go 😻❤️💍</div>
+
+<section class="music-box">
+
+  <p>🎶 Une petite musique pour accompagner tes mots...</p>
+
+  <button class="music-button" id="musicButton" onclick="toggleMusic()">
+
+    ▶ Écouter la musique
+
+  </button>
+
+  <audio id="birthdayMusic" src="musique.mp3" loop preload="none"></audio>
+
+</section>
+
+<section class="letter">
+
+  <h2 class="letter-heading">À ma Auriane ❤️</h2>
+
+  <p class="letter-subtitle">Quelques mots venant directement de mon cœur 💌</p>
+
+  <div class="letter-content">
+
+    <p>
+
+      Ma chérie 😍❤️, aujourd’hui 10 Décembre est ta journée.
+
+      Joyeux anniversaire à toi ❤️💍 mon Amour, mon bb,
+
+      ma Auriane, mon Akissi, mon tout ❤️💋
+
+    </p>
+
+    <p>
+
+      Mon cœur, en ce jour si spécial, je veux juste 🤭🎂🎉😚
+
+      te dire que je suis très heureux de pouvoir célébrer cette
+
+      journée avec toi. Même si ça fait pas longtemps qu’on est
+
+      ensemble, tu as déjà une place particulière dans mon cœur
+
+      ❤️🫶🏾 Depuis qu’on s’est rapproché, tu apportes quelque
+
+      chose de spécial dans ma vie 😊❤️ chaque moment avec toi
+
+      me fait sourire et je suis content de pouvoir partager ces
+
+      petits moments avec toi 😻💋🫶🏾
+
+    </p>
+
+    <p>
+
+      Mc 😭❤️ je sais que ça fait même pas une semaine qu’on est
+
+      en couple mais je veux que tu saches que je suis sincèrement
+
+      heureux de t’avoir dans ma vie. Tu es mon 1 2 3, ma folle,
+
+      mon bb, ma petite femme 😭❤️💍 et j’espère qu’on aura encore
+
+      énormément de beaux moments à vivre ensemble. Ton sourire,
+
+      ta douceur, ta façon d’être même si souvent tu me fatigue
+
+      beaucoup 😭😂 tout chez toi me fait craquer 😻❤️
+
+    </p>
+
+    <p>
+
+      Joyeux anniversaire madame Auriane ❤️🎂🥳 tu es une
+
+      magnifique personne et je souhaite de tout cœur que cette
+
+      nouvelle année de ta vie soit remplie de bonheur, d’amour,
+
+      de réussite et de paix. Tu mérites de vivre de très belles
+
+      choses ❤️🫶🏾 Ta gentillesse, ta beauté intérieure et ta
+
+      façon d’être me touchent énormément. En tout cas mc t’es
+
+      une go incroyable et je suis très content de t’avoir 😻❤️💍
+
+    </p>
+
+    <p>
+
+      Je remercie le seigneur de t’avoir placé sur mon chemin
+
+      😻😊❤️ et je prie qu’il continue de te protéger, de te garder
+
+      en bonne santé, qu’il t’éloigne des mauvaises personnes et
+
+      de tout ce qui pourrait te faire du mal 😭🫶🏾 Que Dieu
+
+      t’accorde beaucoup d’argent afin que tu puisses réaliser
+
+      tes rêves, profiter de la vie et être toujours heureuse
+
+      🥳❤️💋
+
+    </p>
+
+    <p>
+
+      Joyeux anniversaire à nouveau mon amour 🎂🎂🎂🥳🥳❤️
+
+      profite bien de ta day. Que cette journée soit aussi
+
+      sublime que ton sourire 🫶🏾💋 beaucoup de 10 Décembre
+
+      dans ta vie mc 🎊🎊🎂❤️ que Dieu augmente tes fesses
+
+      encore et tes seins 😭😂💋🎊🎊🎊 mc 😭❤️
+
+    </p>
+
+    <p>
+
+      Je te souhaite un magnifique anniversaire et je n’espère
+
+      qu’une seule chose ❤️😻 vivre encore beaucoup de beaux
+
+      moments auprès de toi. Même si notre histoire vient à peine
+
+      de commencer, j’espère qu’on aura l’occasion de fêter encore
+
+      de nombreux anniversaires ensemble 🥳🥳❤️😻 au moins fêter
+
+      70 anniversaire 🎁 auprès de toi 😭❤️💍
+
+    </p>
+
+    <p>
+
+      Merci d’être toi, mon bb 👄❤️ Akissi, mon amour 😻💍.
+
+      Merci pour la joie que tu apportes dans ma vie et j’espère
+
+      être aussi une belle personne pour toi ❤️🥰 J’espère être
+
+      là pour toi dans les bons comme dans les mauvais moments,
+
+      te soutenir, te faire sourire et t’aider à oublier petit
+
+      à petit tes mauvaises souvenirs 😞❤️
+
+    </p>
+
+    <p>
+
+      Joyeux anniversaire amourr 🎂🎂🎂🎂🎉 profite encore
+
+      bien de ta day 👄❤️. Tu pourras toujours compter sur moi
+
+      si ta besoin de quelqu’un ❤️🫶🏾
+
+    </p>
+
+    <div class="divider-love">♥ ✦ ♥</div>
+
+    <p class="final-love">
+
+      Gros suçons ❤️😻<br><br>
+
+      Je t’aime mc ❤️💍<br>
+
+      Je t’aime mc ❤️💍<br>
+
+      Je t’aime mc ❤️💍<br>
+
+      Je t’aime mc ❤️💍
+
+    </p>
+
+    <p class="final-love">
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄<br>
+
+      Gros suçons 👄
+
+    </p>
+
+  </div>
+
+</section>
+
+<section class="kiss-section">
+
+  <h2>Un dernier cadeau... 💋</h2>
+
+  <p>Appuie ici pour recevoir mes bisous, mon amour 😭❤️</p>
+
+  <button class="kiss-button" onclick="sendKisses()">
+
+    KISS ME 💋
+
+  </button>
+
+</section>
+
+<div class="kiss-area" id="kissArea"></div>
+
+<footer class="footer">
+
+  <p>Créé avec amour, spécialement pour Auriane ❤️</p>
+
+  <p style="margin-top:10px;color:#e8a5c4">
+
+    Forever my Akissi 💍
+
+  </p>
+
+</footer>
+
+<script>
+
+const music = document.getElementById("birthdayMusic");
+
+const musicButton = document.getElementById("musicButton");
+
+async function toggleMusic() {
+
+  if (music.paused) {
+
+    try {
+
+      await music.play();
+
+      musicButton.textContent = "❚❚ Mettre en pause";
+
+    } catch (error) {
+
+      musicButton.textContent = "Musique indisponible";
+
+    }
+
+  } else {
+
+    music.pause();
+
+    musicButton.textContent = "▶ Écouter la musique";
+
+  }
+
+}
+
+function sendKisses() {
+
+  const area = document.getElementById("kissArea");
+
+  const message = document.createElement("div");
+
+  message.className = "kiss-message";
+
+  message.textContent = "Mouaaaah 😘❤️💋";
+
+  area.appendChild(message);
+
+  const emojis = ["💋","😘","❤️","💗","😚","💕"];
+
+  for (let i = 0; i < 35; i++) {
+
+    setTimeout(() => {
+
+      const kiss = document.createElement("span");
+
+      kiss.className = "flying-kiss";
+
+      kiss.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+      kiss.style.left = Math.random() * 95 + "%";
+
+      kiss.style.animationDuration = (2 + Math.random() * 2) + "s";
+
+      area.appendChild(kiss);
+
+      setTimeout(() => kiss.remove(), 4500);
+
+    }, i * 100);
+
+  }
+
+  setTimeout(() => message.remove(), 2500);
+
+}
+
+</script>
+
+</body>
+
+</html>
