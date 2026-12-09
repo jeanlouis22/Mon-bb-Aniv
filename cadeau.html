@@ -6,813 +6,583 @@
 
 <head>
 
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="theme-color" content="#170b17">
+  <meta name="theme-color" content="#230b18">
 
-<title>Pour Auriane ❤️</title>
+  <title>Pour toi, mon amour ❤️</title>
 
-<link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
 
-<style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
 
-.gift-page {
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  background: #170b17;
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
-  color: #fff7fb;
+  <style>
 
-  min-height: 100vh;
+    * {
 
-}
-
-.hero {
-
-  padding: 65px 18px 35px;
-
-  text-align: center;
-
-  position: relative;
-
-}
-
-.crown {
-
-  color: #e8c58b;
-
-  letter-spacing: 5px;
-
-  font-size: 12px;
-
-}
-
-.hero h1 {
-
-  font-family: 'Playfair Display', serif;
-
-  font-size: clamp(37px, 10vw, 55px);
-
-  margin: 20px 0 10px;
-
-  color: #f6b5d1;
-
-}
-
-.hero p {
-
-  color: #d8b9ca;
-
-  font-size: 13px;
-
-  letter-spacing: 1px;
-
-}
-
-.photo-gallery {
-
-  width: 100%;
-
-  max-width: 450px;
-
-  margin: 25px auto;
-
-  padding: 0 20px;
-
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-
-  gap: 13px;
-
-  align-items: center;
-
-}
-
-.photo-frame {
-
-  background: linear-gradient(145deg,#f6c2d9,#9b416e,#e8c58b);
-
-  padding: 5px;
-
-  border-radius: 110px 110px 22px 22px;
-
-  box-shadow: 0 12px 35px #d85b9133;
-
-  animation: photoFloat 5s ease-in-out infinite;
-
-}
-
-.photo-frame:nth-child(2) {
-
-  margin-top: 35px;
-
-  animation-delay: 1s;
-
-}
-
-.photo-frame img {
-
-  width: 100%;
-
-  height: 225px;
-
-  object-fit: cover;
-
-  border-radius: 106px 106px 18px 18px;
-
-  display: block;
-
-}
-
-.photo-frame:nth-child(2) img {
-
-  height: 185px;
-
-}
-
-.fav-label {
-
-  text-align: center;
-
-  color: #f3a5c7;
-
-  font-family: 'Playfair Display',serif;
-
-  font-size: 21px;
-
-  margin: 25px 0;
-
-}
-
-.music-box {
-
-  width: calc(100% - 36px);
-
-  max-width: 390px;
-
-  margin: 30px auto;
-
-  padding: 19px;
-
-  border: 1px solid #d85b914d;
-
-  border-radius: 20px;
-
-  background: #ffffff08;
-
-  text-align: center;
-
-}
-
-.music-box p {
-
-  color: #d5b5c8;
-
-  font-size: 12px;
-
-  margin-bottom: 12px;
-
-}
-
-.music-button {
-
-  border: 1px solid #e99cbe;
-
-  color: #f6c5db;
-
-  background: #d85b9120;
-
-  border-radius: 30px;
-
-  padding: 11px 22px;
-
-  font-family: inherit;
-
-  font-weight: 600;
-
-  cursor: pointer;
-
-}
-
-.letter {
-
-  width: calc(100% - 30px);
-
-  max-width: 650px;
-
-  margin: 45px auto;
-
-  padding: 25px 19px;
-
-  border: 1px solid #d99cba66;
-
-  border-radius: 25px;
-
-  background:
-
-    linear-gradient(145deg,#321a2d,#211320 60%,#321a2d);
-
-  box-shadow: 0 20px 60px #00000055;
-
-  position: relative;
-
-  overflow: hidden;
-
-}
-
-.letter::before {
-
-  content: "♥";
-
-  position: absolute;
-
-  top: -25px;
-
-  right: 5px;
-
-  font-size: 110px;
-
-  color: #ffffff08;
-
-}
-
-.letter-heading {
-
-  text-align: center;
-
-  color: #f6b5d1;
-
-  font-family: 'Playfair Display',serif;
-
-  font-size: 30px;
-
-  margin-bottom: 10px;
-
-}
-
-.letter-subtitle {
-
-  text-align: center;
-
-  color: #d9b6c9;
-
-  font-size: 12px;
-
-  margin-bottom: 30px;
-
-}
-
-.letter-content {
-
-  position: relative;
-
-  z-index: 1;
-
-}
-
-.letter-content p {
-
-  color: #f2dce7;
-
-  font-size: 14px;
-
-  line-height: 2;
-
-  margin-bottom: 23px;
-
-  white-space: normal;
-
-  overflow-wrap: anywhere;
-
-}
-
-.letter-content .final-love {
-
-  text-align: center;
-
-  color: #f7b6d3;
-
-  font-family: 'Playfair Display',serif;
-
-  font-size: 23px;
-
-  line-height: 1.8;
-
-}
-
-.divider-love {
-
-  text-align: center;
-
-  color: #e8c58b;
-
-  letter-spacing: 8px;
-
-  margin: 25px 0;
-
-}
-
-.kiss-section {
-
-  text-align: center;
-
-  padding: 45px 15px 65px;
-
-}
-
-.kiss-section h2 {
-
-  font-family: 'Playfair Display',serif;
-
-  color: #f6b5d1;
-
-  font-size: 34px;
-
-}
-
-.kiss-section p {
-
-  color: #d9b9ca;
-
-  margin: 12px 0 25px;
-
-  font-size: 13px;
-
-}
-
-.kiss-button {
-
-  background: linear-gradient(110deg,#f6b5d1,#d85b91);
-
-  color: #39162b;
-
-  border: none;
-
-  border-radius: 40px;
-
-  padding: 16px 32px;
-
-  font-size: 15px;
-
-  font-weight: 700;
-
-  cursor: pointer;
-
-  box-shadow: 0 8px 30px #d85b9155;
-
-}
-
-.kiss-area {
-
-  position: fixed;
-
-  inset: 0;
-
-  z-index: 10;
-
-  pointer-events: none;
-
-  overflow: hidden;
-
-}
-
-.flying-kiss {
-
-  position: absolute;
-
-  bottom: 0;
-
-  font-size: 34px;
-
-  animation: kissFly 3s ease-out forwards;
-
-}
-
-.kiss-message {
-
-  position: fixed;
-
-  z-index: 12;
-
-  top: 42%;
-
-  left: 50%;
-
-  transform: translate(-50%,-50%);
-
-  width: 85%;
-
-  text-align: center;
-
-  color: #fff;
-
-  font-family: 'Playfair Display',serif;
-
-  font-size: 38px;
-
-  text-shadow: 0 0 25px #ff5ca7;
-
-  animation: appear 1s ease both;
-
-  pointer-events: none;
-
-}
-
-.footer {
-
-  text-align: center;
-
-  color: #a98b9c;
-
-  padding: 25px;
-
-  font-size: 12px;
-
-}
-
-@keyframes kissFly {
-
-  0% { transform: translateY(0) rotate(0); opacity: 1; }
-
-  100% { transform: translateY(-100vh) rotate(35deg); opacity: 0; }
-
-}
-
-@media(max-width:380px) {
-
-  .photo-frame img { height: 190px; }
-
-  .photo-frame:nth-child(2) img { height: 155px; }
-
-  .letter { padding: 22px 15px; }
-
-  .letter-content p { font-size: 13px; }
-
-}
-
-</style>
-
-</head>
-
-<body class="gift-page">
-
-<div class="background">
-
-  <div class="stars"></div>
-
-  <div class="glow glow-one"></div>
-
-  <div class="glow glow-two"></div>
-
-</div>
-
-<header class="hero">
-
-  <div class="crown">✦ UNE PERSONNE EXCEPTIONNELLE ✦</div>
-
-  <h1>Happy Birthday<br>Auriane ❤️</h1>
-
-  <p>10 DÉCEMBRE · TON JOUR SPÉCIAL</p>
-
-</header>
-
-<section class="photo-gallery">
-
-  <div class="photo-frame">
-
-    <img src="auriane.jpeg" alt="Auriane">
-
-  </div>
-
-  <div class="photo-frame">
-
-    <img src="auriane2.jpeg" alt="Auriane">
-
-  </div>
-
-</section>
-
-<div class="fav-label">Fav de ma go 😻❤️💍</div>
-
-<section class="music-box">
-
-  <p>🎶 Une petite musique pour accompagner tes mots...</p>
-
-  <button class="music-button" id="musicButton" onclick="toggleMusic()">
-
-    ▶ Écouter la musique
-
-  </button>
-
-  <audio id="birthdayMusic" src="musique.mp3" loop preload="none"></audio>
-
-</section>
-
-<section class="letter">
-
-  <h2 class="letter-heading">À ma Auriane ❤️</h2>
-
-  <p class="letter-subtitle">Quelques mots venant directement de mon cœur 💌</p>
-
-  <div class="letter-content">
-
-    <p>
-
-      Ma chérie 😍❤️, aujourd’hui 10 Décembre est ta journée.
-
-      Joyeux anniversaire à toi ❤️💍 mon Amour, mon bb,
-
-      ma Auriane, mon Akissi, mon tout ❤️💋
-
-    </p>
-
-    <p>
-
-      Mon cœur, en ce jour si spécial, je veux juste 🤭🎂🎉😚
-
-      te dire que je suis très heureux de pouvoir célébrer cette
-
-      journée avec toi. Même si ça fait pas longtemps qu’on est
-
-      ensemble, tu as déjà une place particulière dans mon cœur
-
-      ❤️🫶🏾 Depuis qu’on s’est rapproché, tu apportes quelque
-
-      chose de spécial dans ma vie 😊❤️ chaque moment avec toi
-
-      me fait sourire et je suis content de pouvoir partager ces
-
-      petits moments avec toi 😻💋🫶🏾
-
-    </p>
-
-    <p>
-
-      Mc 😭❤️ je sais que ça fait même pas une semaine qu’on est
-
-      en couple mais je veux que tu saches que je suis sincèrement
-
-      heureux de t’avoir dans ma vie. Tu es mon 1 2 3, ma folle,
-
-      mon bb, ma petite femme 😭❤️💍 et j’espère qu’on aura encore
-
-      énormément de beaux moments à vivre ensemble. Ton sourire,
-
-      ta douceur, ta façon d’être même si souvent tu me fatigue
-
-      beaucoup 😭😂 tout chez toi me fait craquer 😻❤️
-
-    </p>
-
-    <p>
-
-      Joyeux anniversaire madame Auriane ❤️🎂🥳 tu es une
-
-      magnifique personne et je souhaite de tout cœur que cette
-
-      nouvelle année de ta vie soit remplie de bonheur, d’amour,
-
-      de réussite et de paix. Tu mérites de vivre de très belles
-
-      choses ❤️🫶🏾 Ta gentillesse, ta beauté intérieure et ta
-
-      façon d’être me touchent énormément. En tout cas mc t’es
-
-      une go incroyable et je suis très content de t’avoir 😻❤️💍
-
-    </p>
-
-    <p>
-
-      Je remercie le seigneur de t’avoir placé sur mon chemin
-
-      😻😊❤️ et je prie qu’il continue de te protéger, de te garder
-
-      en bonne santé, qu’il t’éloigne des mauvaises personnes et
-
-      de tout ce qui pourrait te faire du mal 😭🫶🏾 Que Dieu
-
-      t’accorde beaucoup d’argent afin que tu puisses réaliser
-
-      tes rêves, profiter de la vie et être toujours heureuse
-
-      🥳❤️💋
-
-    </p>
-
-    <p>
-
-      Joyeux anniversaire à nouveau mon amour 🎂🎂🎂🥳🥳❤️
-
-      profite bien de ta day. Que cette journée soit aussi
-
-      sublime que ton sourire 🫶🏾💋 beaucoup de 10 Décembre
-
-      dans ta vie mc 🎊🎊🎂❤️ que Dieu augmente tes fesses
-
-      encore et tes seins 😭😂💋🎊🎊🎊 mc 😭❤️
-
-    </p>
-
-    <p>
-
-      Je te souhaite un magnifique anniversaire et je n’espère
-
-      qu’une seule chose ❤️😻 vivre encore beaucoup de beaux
-
-      moments auprès de toi. Même si notre histoire vient à peine
-
-      de commencer, j’espère qu’on aura l’occasion de fêter encore
-
-      de nombreux anniversaires ensemble 🥳🥳❤️😻 au moins fêter
-
-      70 anniversaire 🎁 auprès de toi 😭❤️💍
-
-    </p>
-
-    <p>
-
-      Merci d’être toi, mon bb 👄❤️ Akissi, mon amour 😻💍.
-
-      Merci pour la joie que tu apportes dans ma vie et j’espère
-
-      être aussi une belle personne pour toi ❤️🥰 J’espère être
-
-      là pour toi dans les bons comme dans les mauvais moments,
-
-      te soutenir, te faire sourire et t’aider à oublier petit
-
-      à petit tes mauvaises souvenirs 😞❤️
-
-    </p>
-
-    <p>
-
-      Joyeux anniversaire amourr 🎂🎂🎂🎂🎉 profite encore
-
-      bien de ta day 👄❤️. Tu pourras toujours compter sur moi
-
-      si ta besoin de quelqu’un ❤️🫶🏾
-
-    </p>
-
-    <div class="divider-love">♥ ✦ ♥</div>
-
-    <p class="final-love">
-
-      Gros suçons ❤️😻<br><br>
-
-      Je t’aime mc ❤️💍<br>
-
-      Je t’aime mc ❤️💍<br>
-
-      Je t’aime mc ❤️💍<br>
-
-      Je t’aime mc ❤️💍
-
-    </p>
-
-    <p class="final-love">
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄<br>
-
-      Gros suçons 👄
-
-    </p>
-
-  </div>
-
-</section>
-
-<section class="kiss-section">
-
-  <h2>Un dernier cadeau... 💋</h2>
-
-  <p>Appuie ici pour recevoir mes bisous, mon amour 😭❤️</p>
-
-  <button class="kiss-button" onclick="sendKisses()">
-
-    KISS ME 💋
-
-  </button>
-
-</section>
-
-<div class="kiss-area" id="kissArea"></div>
-
-<footer class="footer">
-
-  <p>Créé avec amour, spécialement pour Auriane ❤️</p>
-
-  <p style="margin-top:10px;color:#e8a5c4">
-
-    Forever my Akissi 💍
-
-  </p>
-
-</footer>
-
-<script>
-
-const music = document.getElementById("birthdayMusic");
-
-const musicButton = document.getElementById("musicButton");
-
-async function toggleMusic() {
-
-  if (music.paused) {
-
-    try {
-
-      await music.play();
-
-      musicButton.textContent = "❚❚ Mettre en pause";
-
-    } catch (error) {
-
-      musicButton.textContent = "Musique indisponible";
+      box-sizing: border-box;
 
     }
 
-  } else {
+    body {
 
-    music.pause();
+      margin: 0;
 
-    musicButton.textContent = "▶ Écouter la musique";
+      min-height: 100vh;
 
-  }
+      background:
 
-}
+        radial-gradient(ellipse at top, #64233e 0%, transparent 48%),
 
-function sendKisses() {
+        linear-gradient(145deg, #160812, #310f22 55%, #180914);
 
-  const area = document.getElementById("kissArea");
+      color: #fff5f7;
 
-  const message = document.createElement("div");
+      font-family: 'DM Sans', sans-serif;
 
-  message.className = "kiss-message";
+      overflow-x: hidden;
 
-  message.textContent = "Mouaaaah 😘❤️💋";
+    }
 
-  area.appendChild(message);
+    .page {
 
-  const emojis = ["💋","😘","❤️","💗","😚","💕"];
+      width: min(100% - 28px, 720px);
 
-  for (let i = 0; i < 35; i++) {
+      margin: auto;
 
-    setTimeout(() => {
+      padding: 45px 0 65px;
 
-      const kiss = document.createElement("span");
+      position: relative;
 
-      kiss.className = "flying-kiss";
+    }
 
-      kiss.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    .top-label {
 
-      kiss.style.left = Math.random() * 95 + "%";
+      text-align: center;
 
-      kiss.style.animationDuration = (2 + Math.random() * 2) + "s";
+      color: #f1c6d4;
 
-      area.appendChild(kiss);
+      letter-spacing: 4px;
 
-      setTimeout(() => kiss.remove(), 4500);
+      font-size: 10px;
 
-    }, i * 100);
+      text-transform: uppercase;
 
-  }
+      margin-bottom: 18px;
 
-  setTimeout(() => message.remove(), 2500);
+    }
 
-}
+    h1 {
 
-</script>
+      text-align: center;
+
+      font-family: 'Playfair Display', serif;
+
+      font-size: clamp(34px, 8vw, 58px);
+
+      line-height: 1.15;
+
+      font-weight: 500;
+
+      margin: 0 0 12px;
+
+    }
+
+    h1 span {
+
+      color: #f5b8cb;
+
+      font-style: italic;
+
+    }
+
+    .subtitle {
+
+      text-align: center;
+
+      color: #dcb8c6;
+
+      font-size: 13px;
+
+      margin-bottom: 30px;
+
+    }
+
+    .photo-frame {
+
+      width: min(100%, 340px);
+
+      margin: 0 auto 35px;
+
+      padding: 9px;
+
+      border: 1px solid rgba(255, 213, 225, .4);
+
+      border-radius: 190px 190px 25px 25px;
+
+      background: rgba(255,255,255,.07);
+
+      box-shadow: 0 20px 70px rgba(0,0,0,.35);
+
+      animation: photoAppear 1.4s ease both;
+
+    }
+
+    .photo-frame img {
+
+      display: block;
+
+      width: 100%;
+
+      height: 420px;
+
+      object-fit: cover;
+
+      object-position: center;
+
+      border-radius: 180px 180px 18px 18px;
+
+    }
+
+    .photo-caption {
+
+      text-align: center;
+
+      color: #e9b8c9;
+
+      font-family: 'Allura', cursive;
+
+      font-size: 30px;
+
+      margin-top: 12px;
+
+    }
+
+    .letter {
+
+      position: relative;
+
+      padding: 27px 23px;
+
+      border: 1px solid rgba(255, 206, 220, .22);
+
+      border-radius: 22px;
+
+      background: rgba(255,255,255,.055);
+
+      box-shadow: 0 15px 50px rgba(0,0,0,.2);
+
+      backdrop-filter: blur(10px);
+
+    }
+
+    .letter-title {
+
+      color: #f4c0d0;
+
+      font-family: 'Allura', cursive;
+
+      font-size: 35px;
+
+      margin: 0 0 18px;
+
+      text-align: center;
+
+    }
+
+    #letterText {
+
+      font-family: 'Allura', cursive;
+
+      font-size: clamp(23px, 5.5vw, 29px);
+
+      line-height: 1.55;
+
+      color: #fff0f4;
+
+      white-space: pre-wrap;
+
+      overflow-wrap: break-word;
+
+      min-height: 180px;
+
+    }
+
+    .cursor {
+
+      display: inline-block;
+
+      width: 2px;
+
+      height: 25px;
+
+      background: #ffb5cb;
+
+      vertical-align: middle;
+
+      margin-left: 3px;
+
+      animation: blink .7s infinite;
+
+    }
+
+    .signature {
+
+      font-family: 'Allura', cursive;
+
+      color: #ffc0d2;
+
+      font-size: 35px;
+
+      text-align: right;
+
+      margin-top: 25px;
+
+      opacity: 0;
+
+      transition: opacity 1s ease;
+
+    }
+
+    .signature.show {
+
+      opacity: 1;
+
+    }
+
+    .kiss-area {
+
+      text-align: center;
+
+      padding: 40px 10px 10px;
+
+    }
+
+    .kiss-area p {
+
+      color: #e9bdcc;
+
+      font-size: 14px;
+
+      margin-bottom: 17px;
+
+    }
+
+    .kiss-button {
+
+      border: 0;
+
+      padding: 16px 35px;
+
+      border-radius: 50px;
+
+      background: linear-gradient(135deg, #ffb4cb, #d95783);
+
+      color: #381020;
+
+      font-weight: 700;
+
+      font-size: 15px;
+
+      letter-spacing: 1px;
+
+      box-shadow: 0 8px 30px rgba(229, 87, 137, .3);
+
+      cursor: pointer;
+
+      transition: transform .25s, box-shadow .25s;
+
+    }
+
+    .kiss-button:active {
+
+      transform: scale(.94);
+
+    }
+
+    .kiss-message {
+
+      font-family: 'Allura', cursive;
+
+      font-size: 36px;
+
+      color: #ffb7cc;
+
+      min-height: 45px;
+
+      margin-top: 18px;
+
+    }
+
+    .floating {
+
+      position: fixed;
+
+      bottom: -35px;
+
+      pointer-events: none;
+
+      z-index: 10;
+
+      animation: floatUp 4s ease-in forwards;
+
+    }
+
+    footer {
+
+      text-align: center;
+
+      color: #b88c9e;
+
+      font-size: 11px;
+
+      margin-top: 45px;
+
+      letter-spacing: 1px;
+
+    }
+
+    @keyframes blink {
+
+      50% { opacity: 0; }
+
+    }
+
+    @keyframes floatUp {
+
+      to {
+
+        transform: translateY(-110vh) rotate(35deg);
+
+        opacity: 0;
+
+      }
+
+    }
+
+    @keyframes photoAppear {
+
+      from {
+
+        opacity: 0;
+
+        transform: translateY(25px);
+
+      }
+
+      to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+      }
+
+    }
+
+    @media (max-width: 480px) {
+
+      .page {
+
+        padding-top: 35px;
+
+      }
+
+      .photo-frame img {
+
+        height: 370px;
+
+      }
+
+      .letter {
+
+        padding: 23px 18px;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main class="page">
+
+    <div class="top-label">Une petite attention pour toi</div>
+
+    <h1>À toi, <span>mon amour</span> ❤️</h1>
+
+    <p class="subtitle">Quelques mots que mon cœur voulait te dire...</p>
+
+    <div class="photo-frame">
+
+      <img src="IMG_7006.jpeg" alt="Un joli souvenir de toi">
+
+      <div class="photo-caption">Ma plus belle douceur ❤️</div>
+
+    </div>
+
+    <section class="letter">
+
+      <h2 class="letter-title">Une lettre pour toi...</h2>
+
+      <div id="letterText"></div><span class="cursor" id="cursor"></span>
+
+      <div class="signature" id="signature">Je t'aime, mon cœur ❤️💍</div>
+
+    </section>
+
+    <section class="kiss-area">
+
+      <p>Et maintenant, viens récupérer tes bisous...</p>
+
+      <button class="kiss-button" onclick="sendKisses()">KISS ME 💋</button>
+
+      <div class="kiss-message" id="kissMessage"></div>
+
+    </section>
+
+    <footer>FAIT AVEC AMOUR ❤️ POUR TOI</footer>
+
+  </main>
+
+  <script>
+
+    const message = `Ma chérie 😍❤️,
+
+Aujourd'hui 10 Décembre est ta journée.
+
+Joyeux anniversaire à toi ❤️💍 mon Amour, mon bb, ma Auriane, mon Akissi, mon tout ❤️💋
+
+En ce jour spécial, je veux te rappeler combien tu comptes pour moi. Tu es une personne merveilleuse et je remercie la vie de t'avoir mise sur mon chemin.
+
+Je te souhaite beaucoup de bonheur, une santé de fer, la réussite dans tous tes projets et surtout que Dieu veille sur toi chaque jour. Que tes rêves deviennent réalité et que ton sourire ne disparaisse jamais.
+
+Je veux être là pour toi dans les bons comme dans les mauvais moments. Je veux continuer à partager avec toi les petits moments, les fous rires, les discussions et tous ces souvenirs qui rendent notre histoire spéciale.
+
+Sache que tu as une place particulière dans mon cœur. Même quand les mots me manquent, mes sentiments pour toi restent immenses.
+
+Si ta besoin de quelqu'un, je veux que tu saches que je suis là. ❤️
+
+Profite pleinement de ta journée, mon amour. Tu mérites le meilleur aujourd'hui et tous les autres jours.
+
+Je t'aime mc❤️💍
+
+Je t'aime mc❤️💍
+
+Je t'aime mc❤️💍
+
+Je t'aime mc❤️💍
+
+Gros suçons 👄
+
+Gros suçons 👄
+
+Gros suçons 👄
+
+Gros suçons 👄
+
+Gros suçons 👄
+
+Gros suçons 👄
+
+Gros suçons 👄
+
+Gros suçons 👄
+
+Gros suçons 👄
+
+Gros suçons 👄
+
+Gros suçons 👄
+
+Gros suçons 👄
+
+Gros suçons 👄`;
+
+    const textElement = document.getElementById("letterText");
+
+    const cursor = document.getElementById("cursor");
+
+    const signature = document.getElementById("signature");
+
+    let index = 0;
+
+    function writeLetter() {
+
+      if (index < message.length) {
+
+        textElement.textContent += message.charAt(index);
+
+        index++;
+
+        const delay = message.charAt(index - 1) === "\n" ? 350 : 48;
+
+        window.scrollTo({
+
+          top: document.body.scrollHeight,
+
+          behavior: "smooth"
+
+        });
+
+        setTimeout(writeLetter, delay);
+
+      } else {
+
+        cursor.style.display = "none";
+
+        signature.classList.add("show");
+
+      }
+
+    }
+
+    window.addEventListener("load", () => {
+
+      setTimeout(writeLetter, 1000);
+
+    });
+
+    function sendKisses() {
+
+      const emojis = ["💋", "❤️", "😘", "💕", "😍", "💗"];
+
+      for (let i = 0; i < 35; i++) {
+
+        const kiss = document.createElement("div");
+
+        kiss.className = "floating";
+
+        kiss.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+        kiss.style.left = Math.random() * 100 + "vw";
+
+        kiss.style.fontSize = (20 + Math.random() * 25) + "px";
+
+        kiss.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(kiss);
+
+        setTimeout(() => kiss.remove(), 6500);
+
+      }
+
+      document.getElementById("kissMessage").textContent =
+
+        "Mouaaaaah 😘❤️💋";
+
+    }
+
+  </script>
 
 </body>
 
