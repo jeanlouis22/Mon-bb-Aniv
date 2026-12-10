@@ -518,33 +518,25 @@ Gros suçons 👄`;
 
     function writeLetter() {
 
-      if (index < message.length) {
+  if (index < message.length) {
 
-        textElement.textContent += message.charAt(index);
+    textElement.textContent += message.charAt(index);
 
-        index++;
+    index++;
 
-        const delay = message.charAt(index - 1) === "\n" ? 100 : 12;
+    const delay = message.charAt(index - 1) === "\n" ? 100 : 12;
 
-        window.scrollTo({
+    setTimeout(writeLetter, delay);
 
-          top: document.body.scrollHeight,
+  } else {
 
-          behavior: "smooth"
+    cursor.style.display = "none";
 
-        });
+    signature.classList.add("show");
 
-        setTimeout(writeLetter, delay);
+  }
 
-      } else {
-
-        cursor.style.display = "none";
-
-        signature.classList.add("show");
-
-      }
-
-    }
+}
 
     window.addEventListener("load", () => {
 
