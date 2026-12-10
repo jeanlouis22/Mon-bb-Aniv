@@ -1,460 +1,437 @@
 
-
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="theme-color" content="#230b18">
-
+  <meta name="theme-color" content="#fff0f5">
   <title>Pour toi, mon amour ❤️</title>
 
-  <link rel="stylesheet" href="style.css">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
   <style>
-
     * {
-
       box-sizing: border-box;
-
     }
 
     body {
-
       margin: 0;
-
       min-height: 100vh;
-
-      background:
-
-        radial-gradient(ellipse at top, #64233e 0%, transparent 48%),
-
-        linear-gradient(145deg, #160812, #310f22 55%, #180914);
-
-      color: #fff5f7;
-
+      background: linear-gradient(145deg, #fffaf7, #ffe9f1, #f7edff);
+      color: #805c70;
       font-family: 'DM Sans', sans-serif;
-
       overflow-x: hidden;
-
     }
 
     .page {
-
       width: min(100% - 28px, 720px);
-
       margin: auto;
-
-      padding: 45px 0 65px;
-
+      padding: 42px 0 65px;
       position: relative;
-
     }
 
     .top-label {
-
       text-align: center;
-
-      color: #f1c6d4;
-
-      letter-spacing: 4px;
-
+      color: #bd829e;
+      letter-spacing: 3px;
       font-size: 10px;
-
       text-transform: uppercase;
-
-      margin-bottom: 18px;
-
+      margin-bottom: 20px;
     }
 
     h1 {
-
       text-align: center;
-
       font-family: 'Playfair Display', serif;
-
-      font-size: clamp(34px, 8vw, 58px);
-
-      line-height: 1.15;
-
+      font-size: clamp(32px, 8vw, 48px);
+      line-height: 1.25;
       font-weight: 500;
-
-      margin: 0 0 12px;
-
+      color: #a65f82;
+      margin: 0 0 16px;
     }
 
-    h1 span {
-
-      color: #f5b8cb;
-
-      font-style: italic;
-
-    }
-
-    .subtitle {
-
+    .birthday-screen {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
+      animation: appear 1s ease both;
+    }
 
-      color: #dcb8c6;
+    .birthday-icon {
+      font-size: 65px;
+      margin-bottom: 22px;
+      animation: bounce 2s infinite;
+    }
 
-      font-size: 13px;
+    .birthday-text {
+      font-family: 'Playfair Display', serif;
+      color: #a65f82;
+      font-size: clamp(25px, 6vw, 36px);
+      line-height: 1.5;
+      margin: 10px 0 18px;
+    }
 
-      margin-bottom: 30px;
+    .birthday-description {
+      color: #947286;
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 340px;
+      margin-bottom: 28px;
+    }
 
+    .main-button {
+      border: 0;
+      padding: 15px 28px;
+      border-radius: 50px;
+      background: linear-gradient(120deg, #edb2c9, #d98eaf);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(190,112,151,.2);
+      cursor: pointer;
+      transition: transform .25s;
+    }
+
+    .main-button:active {
+      transform: scale(.95);
+    }
+
+    .gift-content {
+      display: none;
+      animation: appear 1s ease both;
+    }
+
+    .gift-content.show {
+      display: block;
     }
 
     .photo-frame {
-
       width: min(100%, 340px);
-
-      margin: 0 auto 35px;
-
+      margin: 25px auto 35px;
       padding: 9px;
-
-      border: 1px solid rgba(255, 213, 225, .4);
-
+      border: 2px solid #f2c5d8;
       border-radius: 190px 190px 25px 25px;
-
-      background: rgba(255,255,255,.07);
-
-      box-shadow: 0 20px 70px rgba(0,0,0,.35);
-
+      background: rgba(255,255,255,.75);
+      box-shadow: 0 15px 45px rgba(190,112,151,.16);
       animation: photoAppear 1.4s ease both;
-
     }
 
     .photo-frame img {
-
       display: block;
-
       width: 100%;
-
       height: 420px;
-
       object-fit: cover;
-
       object-position: center;
-
       border-radius: 180px 180px 18px 18px;
-
     }
 
     .photo-caption {
-
       text-align: center;
-
-      color: #e9b8c9;
-
+      color: #bd7899;
       font-family: 'Allura', cursive;
-
       font-size: 30px;
-
       margin-top: 12px;
+    }
 
+    .subtitle {
+      text-align: center;
+      color: #947286;
+      font-size: 14px;
+      margin-bottom: 30px;
     }
 
     .letter {
-
       position: relative;
-
       padding: 27px 23px;
-
-      border: 1px solid rgba(255, 206, 220, .22);
-
+      border: 1px solid #f0ccda;
       border-radius: 22px;
-
-      background: rgba(255,255,255,.055);
-
-      box-shadow: 0 15px 50px rgba(0,0,0,.2);
-
-      backdrop-filter: blur(10px);
-
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 12px 35px rgba(190,112,151,.1);
     }
 
     .letter-title {
-
-      color: #f4c0d0;
-
+      color: #bd7899;
       font-family: 'Allura', cursive;
-
       font-size: 35px;
-
       margin: 0 0 18px;
-
       text-align: center;
-
     }
 
     #letterText {
-
       font-family: 'Allura', cursive;
-
       font-size: clamp(23px, 5.5vw, 29px);
-
       line-height: 1.55;
-
-      color: #fff0f4;
-
+      color: #80566d;
       white-space: pre-wrap;
-
       overflow-wrap: break-word;
-
       min-height: 180px;
-
     }
 
     .cursor {
-
       display: inline-block;
-
       width: 2px;
-
       height: 25px;
-
-      background: #ffb5cb;
-
+      background: #d98eaf;
       vertical-align: middle;
-
       margin-left: 3px;
-
       animation: blink .7s infinite;
-
     }
 
     .signature {
-
       font-family: 'Allura', cursive;
-
-      color: #ffc0d2;
-
+      color: #bd7899;
       font-size: 35px;
-
       text-align: right;
-
       margin-top: 25px;
-
       opacity: 0;
-
       transition: opacity 1s ease;
-
     }
 
     .signature.show {
-
       opacity: 1;
-
     }
 
     .kiss-area {
-
       text-align: center;
-
       padding: 40px 10px 10px;
-
     }
 
     .kiss-area p {
-
-      color: #e9bdcc;
-
+      color: #947286;
       font-size: 14px;
-
       margin-bottom: 17px;
-
     }
 
     .kiss-button {
-
       border: 0;
-
       padding: 16px 35px;
-
       border-radius: 50px;
-
       background: linear-gradient(135deg, #ffb4cb, #d95783);
-
-      color: #381020;
-
+      color: white;
       font-weight: 700;
-
       font-size: 15px;
-
       letter-spacing: 1px;
-
-      box-shadow: 0 8px 30px rgba(229, 87, 137, .3);
-
+      box-shadow: 0 8px 25px rgba(229,87,137,.2);
       cursor: pointer;
-
-      transition: transform .25s, box-shadow .25s;
-
     }
 
     .kiss-button:active {
-
       transform: scale(.94);
-
     }
 
     .kiss-message {
-
       font-family: 'Allura', cursive;
-
       font-size: 36px;
-
-      color: #ffb7cc;
-
+      color: #d77d9f;
       min-height: 45px;
-
       margin-top: 18px;
-
     }
 
     .floating {
-
       position: fixed;
-
       bottom: -35px;
-
       pointer-events: none;
-
       z-index: 10;
-
       animation: floatUp 4s ease-in forwards;
+    }
 
+    .music-button {
+      display: none;
+      margin: 20px auto;
+      border: 1px solid #e8b7cd;
+      background: #fff7fa;
+      color: #a65f82;
+      border-radius: 25px;
+      padding: 10px 17px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .music-button.show {
+      display: block;
     }
 
     footer {
-
       text-align: center;
-
-      color: #b88c9e;
-
+      color: #b58ba1;
       font-size: 11px;
-
       margin-top: 45px;
-
       letter-spacing: 1px;
-
     }
 
     @keyframes blink {
-
       50% { opacity: 0; }
-
     }
 
     @keyframes floatUp {
-
       to {
-
         transform: translateY(-110vh) rotate(35deg);
-
         opacity: 0;
-
       }
+    }
 
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes photoAppear {
-
       from {
-
         opacity: 0;
-
-        transform: translateY(25px);
-
+        transform: translateY(25px) scale(.96);
       }
-
       to {
-
         opacity: 1;
-
-        transform: translateY(0);
-
+        transform: translateY(0) scale(1);
       }
+    }
 
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
     }
 
     @media (max-width: 480px) {
-
       .page {
-
-        padding-top: 35px;
-
+        padding-top: 30px;
       }
 
       .photo-frame img {
-
         height: 370px;
-
       }
 
       .letter {
-
         padding: 23px 18px;
-
       }
-
     }
-
   </style>
-
 </head>
 
 <body>
 
   <main class="page">
 
-    <div class="top-label">Une petite attention pour toi</div>
+    <section class="birthday-screen" id="birthdayScreen">
+      <div class="birthday-icon">🎂</div>
 
-    <h1>À toi, <span>mon amour</span> ❤️</h1>
+      <p class="top-label">Un jour spécial pour une personne spéciale</p>
 
-    <p class="subtitle">Quelques mots que mon cœur voulait te dire...</p>
+      <h1>Joyeux anniversaire !</h1>
 
-    <div class="photo-frame">
+      <p class="birthday-text">
+        Chyenne, là, c'est ton anniversaire ! ❤️
+      </p>
 
-      <img src="IMG_7006.jpeg" alt="Un joli souvenir de toi">
+      <p class="birthday-description">
+        Cette fois, c'est bien pour toi. 😂
+        J'ai gardé une petite surprise que j'aimerais te montrer.
+      </p>
 
-      <div class="photo-caption">Ma plus belle douceur ❤️</div>
+      <button class="main-button" onclick="revealGift()">
+        Découvrir mon cadeau 🎁
+      </button>
+    </section>
 
-    </div>
+    <section class="gift-content" id="giftContent">
 
-    <section class="letter">
+      <div class="top-label">Une petite attention pour toi</div>
 
-      <h2 class="letter-title">Une lettre pour toi...</h2>
+      <h1>À toi, <span style="color:#d98eaf;font-style:italic;">mon amour</span> ❤️</h1>
 
-      <div id="letterText"></div><span class="cursor" id="cursor"></span>
+      <p class="subtitle">
+        Quelques mots que mon cœur voulait te dire...
+      </p>
 
-      <div class="signature" id="signature">Je t'aime, mon cœur ❤️💍</div>
+      <div class="photo-frame">
+        <img src="IMG_7006.jpeg" alt="Un joli souvenir de toi">
+        <div class="photo-caption">Ma plus belle douceur ❤️</div>
+      </div>
+
+      <section class="letter">
+        <h2 class="letter-title">Une lettre pour toi...</h2>
+
+        <div id="letterText"></div>
+        <span class="cursor" id="cursor"></span>
+
+        <div class="signature" id="signature">
+          Je t'aime, mon cœur ❤️💍
+        </div>
+      </section>
+
+      <section class="kiss-area">
+        <p>Et maintenant, viens récupérer tes bisous...</p>
+
+        <button class="kiss-button" onclick="sendKisses()">
+          KISS ME 💋
+        </button>
+
+        <div class="kiss-message" id="kissMessage"></div>
+      </section>
+
+      <footer>FAIT AVEC AMOUR ❤️ POUR TOI</footer>
 
     </section>
 
-    <section class="kiss-area">
-
-      <p>Et maintenant, viens récupérer tes bisous...</p>
-
-      <button class="kiss-button" onclick="sendKisses()">KISS ME 💋</button>
-
-      <div class="kiss-message" id="kissMessage"></div>
-
-    </section>
-
-    <footer>FAIT AVEC AMOUR ❤️ POUR TOI</footer>
+    <button class="music-button" id="musicButton" onclick="startMusic()">
+      ▶ Reprendre la musique 🎹
+    </button>
 
   </main>
 
+  <audio id="birthdayMusic" loop preload="auto">
+    <source src="soulprodmusic-happy-birthday-piano-508359.mp3" type="audio/mpeg">
+  </audio>
+
   <script>
+    const music = document.getElementById("birthdayMusic");
+    const musicButton = document.getElementById("musicButton");
+
+    // Reprendre la musique au même endroit si le navigateur l'autorise.
+    async function startMusic() {
+      try {
+        const savedTime = localStorage.getItem("birthdayMusicTime");
+
+        if (savedTime && !music.dataset.restored) {
+          music.addEventListener("loadedmetadata", () => {
+            music.currentTime = Number(savedTime) || 0;
+          }, { once: true });
+
+          music.dataset.restored = "yes";
+        }
+
+        await music.play();
+        musicButton.classList.remove("show");
+
+      } catch (error) {
+        musicButton.classList.add("show");
+      }
+    }
+
+    music.addEventListener("ended", () => {
+      music.currentTime = 0;
+      music.play().catch(() => {
+        musicButton.classList.add("show");
+      });
+    });
+
+    function revealGift() {
+      document.getElementById("birthdayScreen").style.display = "none";
+      document.getElementById("giftContent").classList.add("show");
+
+      startMusic();
+
+      setTimeout(writeLetter, 1000);
+    }
 
     const message = `Ma chérie 😍❤️,
 
@@ -470,7 +447,7 @@ Je veux être là pour toi dans les bons comme dans les mauvais moments. Je veux
 
 Sache que tu as une place particulière dans mon cœur. Même quand les mots me manquent, mes sentiments pour toi restent immenses.
 
-Si ta besoin de quelqu'un, je veux que tu saches que je suis là. ❤️
+Si tu as besoin de quelqu'un, je veux que tu saches que je suis là. ❤️
 
 Profite pleinement de ta journée, mon amour. Tu mérites le meilleur aujourd'hui et tous les autres jours.
 
@@ -509,73 +486,44 @@ Gros suçons 👄
 Gros suçons 👄`;
 
     const textElement = document.getElementById("letterText");
-
     const cursor = document.getElementById("cursor");
-
     const signature = document.getElementById("signature");
 
     let index = 0;
 
     function writeLetter() {
+      if (index < message.length) {
+        textElement.textContent += message.charAt(index);
+        index++;
 
-  if (index < message.length) {
-
-    textElement.textContent += message.charAt(index);
-
-    index++;
-
-    const delay = message.charAt(index - 1) === "\n" ? 100 : 12;
-
-    setTimeout(writeLetter, delay);
-
-  } else {
-
-    cursor.style.display = "none";
-
-    signature.classList.add("show");
-
-  }
-
-}
-
-    window.addEventListener("load", () => {
-
-      setTimeout(writeLetter, 1000);
-
-    });
+        const delay = message.charAt(index - 1) === "\n" ? 100 : 12;
+        setTimeout(writeLetter, delay);
+      } else {
+        cursor.style.display = "none";
+        signature.classList.add("show");
+      }
+    }
 
     function sendKisses() {
-
       const emojis = ["💋", "❤️", "😘", "💕", "😍", "💗"];
 
       for (let i = 0; i < 35; i++) {
-
         const kiss = document.createElement("div");
-
         kiss.className = "floating";
-
         kiss.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-
         kiss.style.left = Math.random() * 100 + "vw";
-
         kiss.style.fontSize = (20 + Math.random() * 25) + "px";
-
         kiss.style.animationDuration = (3 + Math.random() * 3) + "s";
 
         document.body.appendChild(kiss);
 
         setTimeout(() => kiss.remove(), 6500);
-
       }
 
       document.getElementById("kissMessage").textContent =
-
         "Mouaaaaah 😘❤️💋";
-
     }
-
   </script>
 
 </body>
-
 </html>
