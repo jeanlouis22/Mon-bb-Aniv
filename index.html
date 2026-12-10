@@ -1,468 +1,297 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100719">
+  <meta name="theme-color" content="#fff0f5">
   <title>Une petite surprise ❤️</title>
 
-  <link rel="stylesheet" href="style.css">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-
   <style>
-    body.home-page {
-      background: #090615;
-      overflow-x: hidden;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    .space-scene {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(145deg, #fff8f5, #ffe5ef, #f8eaff);
+      color: #79546a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 25%, #63316e 0%, transparent 35%),
-        radial-gradient(ellipse at 15% 75%, #4c225e 0%, transparent 35%),
-        radial-gradient(ellipse at 85% 65%, #7d2858 0%, transparent 30%),
-        linear-gradient(145deg, #080513, #1c1030 48%, #100817);
+      padding: 22px;
     }
 
-    .space-scene::before,
-    .space-scene::after {
-      content: "";
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      filter: blur(75px);
-      opacity: .35;
-      animation: nebula 9s ease-in-out infinite alternate;
-    }
-
-    .space-scene::before {
-      background: #d54b91;
-      top: 5%;
-      left: -130px;
-    }
-
-    .space-scene::after {
-      background: #744bdb;
-      bottom: 0;
-      right: -130px;
-      animation-delay: 3s;
-    }
-
-    .stars-layer {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(2px 2px at 20px 30px, white, transparent),
-        radial-gradient(1px 1px at 90px 100px, white, transparent),
-        radial-gradient(2px 2px at 160px 180px, #ffd8ef, transparent),
-        radial-gradient(1px 1px at 250px 60px, white, transparent),
-        radial-gradient(2px 2px at 300px 250px, #e6c6ff, transparent);
-      background-size: 330px 300px;
-      opacity: .75;
-      animation: starMove 35s linear infinite;
-    }
-
-    .orbit {
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      border: 1px solid rgba(255, 190, 230, .13);
-      border-radius: 50%;
-      top: 12%;
-      right: -130px;
-      transform: rotate(-25deg);
-      box-shadow: 0 0 35px rgba(224, 115, 200, .12);
-    }
-
-    .music-control {
+    .hearts {
       position: fixed;
-      z-index: 30;
-      top: 17px;
-      right: 15px;
-      border: 1px solid rgba(255, 190, 220, .35);
-      border-radius: 30px;
-      padding: 11px 15px;
-      color: white;
-      background: rgba(35, 15, 45, .75);
-      backdrop-filter: blur(12px);
-      font-family: inherit;
-      font-size: 12px;
-      cursor: pointer;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: #f3a9c5;
+      opacity: 0.65;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.65; }
+      to {
+        transform: translateY(-115vh) rotate(35deg);
+        opacity: 0;
+      }
     }
 
     .container {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       text-align: center;
       position: relative;
       z-index: 2;
-      padding-top: 25px;
     }
 
-    .badge {
-      margin-bottom: 22px;
-      border-color: rgba(255, 190, 220, .4);
-      color: #ffd1e7;
-      box-shadow: 0 0 25px rgba(225, 95, 170, .12);
-    }
-
-    .photo-container {
-      opacity: 0;
-      transform: scale(.65);
-      filter: blur(12px);
-      transition:
-        opacity 1.5s ease,
-        transform 1.5s cubic-bezier(.2,.8,.2,1),
-        filter 1.5s ease;
-    }
-
-    .photo-container.photo-arrived {
-      opacity: 1;
-      transform: scale(1);
-      filter: blur(0);
-    }
-
-    .hero-photo {
-      box-shadow:
-        0 0 25px rgba(255, 150, 220, .35),
-        0 0 65px rgba(180, 90, 230, .3),
-        0 20px 55px rgba(0,0,0,.5);
-    }
-
-    .photo-heart {
-      box-shadow:
-        0 0 15px #ff8bc7,
-        0 0 35px #e34d9b;
-      animation: heartPulse 1.5s infinite;
-    }
-
-    .eyebrow {
-      color: #e7c9f3;
+    .small-title {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #bd829e;
+      margin-bottom: 20px;
     }
 
     h1 {
-      text-shadow: 0 0 25px rgba(244, 153, 215, .18);
+      font-family: Georgia, serif;
+      font-size: clamp(27px, 7vw, 36px);
+      font-weight: normal;
+      color: #a65f82;
+      margin-bottom: 12px;
     }
 
-    .subtitle {
-      color: #f0cce3;
+    .intro {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #947286;
+      margin-bottom: 32px;
     }
 
-    .main-button {
-      box-shadow:
-        0 0 20px rgba(255, 132, 195, .3),
-        0 8px 30px rgba(216, 91, 145, .25);
+    .envelope-button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto 22px;
+      transition: transform 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .bottom-text {
-      color: #d5b3d2;
+    .envelope-button:active {
+      transform: scale(0.94);
     }
 
-    .signature {
-      color: #d9a8d0;
+    .envelope {
+      width: 190px;
+      height: 135px;
+      position: relative;
+      background: #f5b9cf;
+      border-radius: 8px;
+      box-shadow: 0 15px 35px rgba(190, 112, 151, 0.22);
+      overflow: hidden;
     }
 
-    .delivery-car {
-      position: fixed;
-      z-index: 20;
-      left: -180px;
-      bottom: 17%;
-      width: 150px;
-      text-align: center;
-      pointer-events: none;
-      animation: carDelivery 4.5s cubic-bezier(.35,.05,.2,1) forwards;
-    }
-
-    .car-gifts {
-      font-size: 32px;
-      line-height: 1;
-      margin-bottom: -2px;
-      animation: giftsShake .45s infinite alternate;
-    }
-
-    .car-emoji {
-      font-size: 75px;
-      line-height: 1;
-      filter: drop-shadow(0 0 16px #ff8fc7);
-    }
-
-    .car-trail {
+    .envelope::before {
+      content: "";
       position: absolute;
-      width: 180px;
-      height: 3px;
-      right: 85%;
-      top: 72%;
-      background: linear-gradient(90deg, transparent, #ffb2dc);
-      filter: blur(3px);
-    }
-
-    .floating-heart {
-      position: fixed;
-      z-index: 1;
-      bottom: -50px;
-      pointer-events: none;
-      animation: heartRise linear forwards;
-      filter: drop-shadow(0 0 9px rgba(255, 120, 200, .8));
-    }
-
-    .arrival-flash {
-      position: fixed;
       inset: 0;
-      z-index: 15;
-      pointer-events: none;
-      background: radial-gradient(circle, rgba(255, 190, 230, .65), transparent 55%);
-      opacity: 0;
+      background: #f9d2df;
+      clip-path: polygon(0 0, 50% 58%, 100% 0);
+      z-index: 2;
     }
 
-    .arrival-flash.flash {
-      animation: arrivalFlash 1.4s ease;
+    .envelope::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #efabc4;
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 3;
     }
 
-    .bottom-text,
-    .signature,
-    .eyebrow,
-    h1,
-    .subtitle,
-    .main-button {
-      opacity: 0;
-      transform: translateY(15px);
-      transition: opacity 1s ease, transform 1s ease;
+    .seal {
+      position: absolute;
+      z-index: 4;
+      top: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff5f7;
+      color: #d77d9f;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      box-shadow: 0 3px 8px rgba(150, 80, 110, 0.15);
     }
 
-    .content-arrived {
-      opacity: 1 !important;
-      transform: translateY(0) !important;
+    .click-text {
+      font-size: 13px;
+      color: #b47b98;
+      margin-bottom: 30px;
     }
 
-    @keyframes carDelivery {
-      0% {
-        left: -180px;
-        bottom: 17%;
-        transform: scale(.8) rotate(-5deg);
-      }
+    .message {
+      display: none;
+      animation: appear 0.8s ease both;
+    }
 
-      65% {
-        left: 48%;
-        bottom: 48%;
-        transform: scale(1.05) rotate(0);
-      }
+    .message.show {
+      display: block;
+    }
 
-      82% {
-        left: 48%;
-        bottom: 48%;
-        transform: scale(1.05);
-      }
-
-      100% {
-        left: 110%;
-        bottom: 55%;
-        transform: scale(.65);
+    @keyframes appear {
+      from {
         opacity: 0;
+        transform: translateY(15px);
       }
-    }
-
-    @keyframes giftsShake {
-      from { transform: rotate(-5deg); }
-      to { transform: rotate(5deg); }
-    }
-
-    @keyframes heartRise {
       to {
-        transform: translateY(-115vh) rotate(25deg);
-        opacity: 0;
+        opacity: 1;
+        transform: translateY(0);
       }
     }
 
-    @keyframes arrivalFlash {
-      0% { opacity: 0; }
-      30% { opacity: 1; }
-      100% { opacity: 0; }
+    .birthday-question {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      line-height: 1.5;
+      color: #a65f82;
+      margin: 12px 0;
     }
 
-    @keyframes heartPulse {
-      50% { transform: scale(1.13); }
+    .birthday-subtitle {
+      font-size: 15px;
+      color: #947286;
+      line-height: 1.7;
+      margin-bottom: 25px;
     }
 
-    @keyframes nebula {
-      from { transform: scale(.9) translate(0, 0); }
-      to { transform: scale(1.2) translate(35px, -25px); }
+    .continue-button {
+      border: none;
+      border-radius: 30px;
+      padding: 14px 28px;
+      background: linear-gradient(100deg, #e9a6c1, #d98eaf);
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      box-shadow: 0 7px 18px rgba(190, 112, 151, 0.2);
+      cursor: pointer;
     }
 
-    @keyframes starMove {
-      to { transform: translateY(-300px); }
+    .continue-button:active {
+      transform: scale(0.97);
     }
 
-    @media (max-width: 480px) {
-      .delivery-car {
-        bottom: 14%;
-      }
-
-      .car-emoji {
-        font-size: 65px;
-      }
-
-      .container {
-        padding-top: 45px;
-      }
-
-      .photo-container {
-        width: 185px;
-        height: 225px;
-      }
+    .music-note {
+      font-size: 12px;
+      color: #b58ba1;
+      margin-top: 22px;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .delivery-car {
-        animation-duration: 1s;
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
       }
     }
   </style>
 </head>
 
-<body class="home-page">
+<body>
 
-  <div class="space-scene">
-    <div class="stars-layer"></div>
-    <div class="orbit"></div>
-  </div>
+  <div class="hearts" id="hearts"></div>
 
-  <div class="arrival-flash" id="arrivalFlash"></div>
+  <main class="container">
+    <p class="small-title">Une petite attention pour toi</p>
 
-  <button class="music-control" id="musicButton" onclick="toggleMusic()">
-    ♫ Activer la musique
-  </button>
+    <h1>J'ai quelque chose pour toi…</h1>
 
-  <audio id="backgroundMusic" loop preload="auto">
+    <p class="intro" id="intro">
+      Avant de découvrir ta surprise, ouvre cette petite enveloppe. ❤️
+    </p>
+
+    <button class="envelope-button" id="envelopeButton" onclick="openEnvelope()"
+      aria-label="Ouvrir l'enveloppe">
+      <div class="envelope">
+        <div class="seal">♥</div>
+      </div>
+    </button>
+
+    <p class="click-text" id="clickText">Appuie sur l'enveloppe pour l'ouvrir</p>
+
+    <section class="message" id="message">
+      <p class="birthday-question">
+        Apparemment, c'est ton anniversaire ? 🎂
+      </p>
+
+      <p class="birthday-subtitle">
+        C'est bien pour toi ? Parce que j'ai une petite surprise à te faire découvrir… ❤️
+      </p>
+
+      <button class="continue-button" onclick="goNext()">
+        Découvrir la suite
+      </button>
+
+      <p class="music-note">Une petite mélodie rien que pour toi. 🎹</p>
+    </section>
+  </main>
+
+  <audio id="birthdayMusic" loop preload="auto">
     <source src="soulprodmusic-happy-birthday-piano-508359.mp3" type="audio/mpeg">
   </audio>
 
-  <div class="delivery-car" id="deliveryCar">
-    <div class="car-gifts">🎁 💝 🎁</div>
-    <div class="car-emoji">🚗</div>
-    <div class="car-trail"></div>
-  </div>
-
-  <main class="container">
-
-    <div class="badge">
-      JUSTE POUR TOI
-    </div>
-
-    <div class="photo-container" id="photoContainer">
-      <img
-        src="IMG_7006.jpeg"
-        alt="Une personne spéciale"
-        class="hero-photo"
-      >
-      <div class="photo-heart">♥</div>
-    </div>
-
-    <p class="eyebrow" id="eyebrow">
-      J'ai une petite question pour toi...
-    </p>
-
-    <h1 id="mainTitle">
-      Toi, c'est ton
-      <span>anniversaire ?</span>
-    </h1>
-
-    <p class="subtitle" id="subtitle">
-      C'est bien pour toi ? 🤭❤️
-    </p>
-
-    <button class="main-button" id="nextButton" onclick="nextPage()">
-      Découvrir la suite
-      <span>→</span>
-    </button>
-
-    <p class="bottom-text" id="bottomText">
-      Psst... ne pars pas, quelque chose t'attend 💌
-    </p>
-
-    <div class="signature" id="signature">
-      Made with love ♥
-    </div>
-
-  </main>
-
   <script>
-    const music = document.getElementById("backgroundMusic");
-    const musicButton = document.getElementById("musicButton");
+    const music = document.getElementById("birthdayMusic");
+    const envelopeButton = document.getElementById("envelopeButton");
+    const message = document.getElementById("message");
 
-    let musicStarted = false;
-
-    function toggleMusic() {
-      if (music.paused) {
-        music.play().then(() => {
-          musicButton.textContent = "♫ Musique activée";
-          musicStarted = true;
-        }).catch(() => {
-          musicButton.textContent = "♫ Réessayer";
-        });
-      } else {
-        music.pause();
-        musicButton.textContent = "♫ Activer la musique";
-      }
-    }
-
-    function createHearts(number) {
-      const symbols = ["❤️", "💗", "💕", "💖", "💘", "💝", "💜"];
-
-      for (let i = 0; i < number; i++) {
-        const heart = document.createElement("div");
-
-        heart.className = "floating-heart";
-        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.fontSize = (16 + Math.random() * 28) + "px";
-        heart.style.animationDuration = (4 + Math.random() * 5) + "s";
-        heart.style.animationDelay = (Math.random() * 2) + "s";
-
-        document.body.appendChild(heart);
-
-        setTimeout(() => heart.remove(), 11000);
-      }
-    }
-
-    function revealContent() {
-      document.getElementById("photoContainer").classList.add("photo-arrived");
-
-      const elements = [
-        "eyebrow",
-        "mainTitle",
-        "subtitle",
-        "nextButton",
-        "bottomText",
-        "signature"
-      ];
-
-      elements.forEach((id, index) => {
-        setTimeout(() => {
-          document.getElementById(id).classList.add("content-arrived");
-        }, 350 + index * 250);
+    function openEnvelope() {
+      music.play().then(() => {
+        // La musique commence après le clic de la visiteuse.
+      }).catch(() => {
+        alert("Appuie encore une fois pour lancer la musique ❤️");
       });
 
-      document.getElementById("arrivalFlash").classList.add("flash");
-
-      createHearts(45);
+      envelopeButton.style.display = "none";
+      document.getElementById("intro").style.display = "none";
+      document.getElementById("clickText").style.display = "none";
+      message.classList.add("show");
     }
 
-    window.addEventListener("load", () => {
-      setTimeout(revealContent, 3900);
-    });
-
-    function nextPage() {
+    function goNext() {
       window.location.href = "question.html";
+    }
+
+    // Petits cœurs qui flottent doucement
+    const heartsContainer = document.getElementById("hearts");
+
+    for (let i = 0; i < 22; i++) {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = "♥";
+      heart.style.left = Math.random() * 100 + "%";
+      heart.style.fontSize = (12 + Math.random() * 17) + "px";
+      heart.style.animationDuration = (9 + Math.random() * 10) + "s";
+      heart.style.animationDelay = (Math.random() * 10) + "s";
+      heartsContainer.appendChild(heart);
     }
   </script>
 
