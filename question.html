@@ -1,214 +1,297 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#180b18">
-
-  <title>Une question pour toi ❤️</title>
-
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#fff0f5">
+  <title>Une petite question ❤️</title>
 
   <style>
-    .question-card {
-      width: 100%;
-      max-width: 440px;
-      margin: auto;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
       text-align: center;
-      animation: appear 1s ease both;
+      color: #79546a;
+      background: linear-gradient(145deg, #fff8f5, #ffe5ef, #f8eaff);
     }
 
-    .question-photo {
-      width: 145px;
-      height: 145px;
-      object-fit: cover;
-      border-radius: 50%;
-      padding: 5px;
-      border: 2px solid var(--pink);
-      box-shadow: 0 0 35px #d85b9155;
-      margin-bottom: 25px;
+    .container {
+      width: 100%;
+      max-width: 430px;
+      animation: appear 0.8s ease;
     }
 
-    .question-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(36px, 9vw, 48px);
-      line-height: 1.2;
-      margin: 15px 0;
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .question-title span {
-      color: var(--pink);
-      font-style: italic;
+    .decoration {
+      font-size: 35px;
+      margin-bottom: 18px;
     }
 
-    .question-description {
-      color: var(--muted);
-      font-size: 14px;
+    .small-title {
+      color: #bd829e;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(27px, 7vw, 35px);
+      font-weight: normal;
+      color: #a65f82;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .description {
+      font-size: 15px;
       line-height: 1.8;
+      color: #947286;
       margin-bottom: 28px;
     }
 
-    .reveal {
-      display: none;
-      animation: appear 1s ease both;
-      margin-top: 30px;
-    }
-
-    .reveal.show {
-      display: block;
-    }
-
-    .reveal h2 {
-      font-family: 'Playfair Display', serif;
-      color: #ffc1dc;
-      font-size: clamp(27px, 7vw, 36px);
-      line-height: 1.3;
-      margin-bottom: 15px;
-      text-shadow: 0 0 20px #e75b9c66;
-    }
-
-    .gift-button {
-      border: none;
-      background: transparent;
-      cursor: pointer;
+    .date-buttons {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      margin: 20px auto;
-      color: white;
-      font-family: inherit;
-      font-size: 13px;
-      gap: 10px;
+      gap: 14px;
+      max-width: 280px;
+      margin: 0 auto;
     }
 
-    .gift-icon {
-      font-size: 85px;
+    button {
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .date-button {
+      border: 1px solid #f0c6d8;
+      border-radius: 30px;
+      padding: 16px;
+      background: rgba(255,255,255,0.75);
+      color: #a65f82;
+      font-size: 17px;
+      box-shadow: 0 5px 15px rgba(190,112,151,0.08);
+      transition: 0.2s;
+    }
+
+    .date-button:active {
+      transform: scale(0.96);
+      background: #fce3ed;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.65);
+      color: #a65f82;
+      line-height: 1.7;
+      animation: appear 0.5s ease;
+    }
+
+    .feedback.show {
       display: block;
-      filter: drop-shadow(0 0 18px #f28ab8);
-      animation: giftBounce 1.5s ease-in-out infinite;
     }
 
-    .gift-button:hover .gift-icon {
-      transform: scale(1.2) rotate(-8deg);
+    .welcome {
+      display: none;
+      animation: appear 0.8s ease;
     }
 
-    .gift-caption {
-      color: var(--pink);
-      letter-spacing: 2px;
-      font-weight: 700;
+    .welcome.show {
+      display: block;
     }
 
-    .heart-message {
-      color: #eab5cf;
+    .welcome h2 {
+      font-family: Georgia, serif;
+      font-size: 32px;
+      font-weight: normal;
+      color: #a65f82;
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    .welcome p {
+      color: #947286;
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .love-button {
+      margin-top: 12px;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(100deg, #e9a6c1, #d98eaf);
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      box-shadow: 0 7px 18px rgba(190,112,151,0.2);
+    }
+
+    .music-info {
+      margin-top: 30px;
+      font-size: 12px;
+      color: #b58ba1;
+    }
+
+    .music-button {
+      display: none;
+      margin: 15px auto 0;
+      border: 1px solid #e8b7cd;
+      background: #fff7fa;
+      color: #a65f82;
+      border-radius: 25px;
+      padding: 10px 17px;
       font-size: 13px;
-      margin-top: 20px;
     }
 
-    @keyframes giftBounce {
-      0%, 100% {
-        transform: translateY(0) scale(1);
-      }
-
-      50% {
-        transform: translateY(-12px) scale(1.06);
-      }
+    .music-button.show {
+      display: block;
     }
   </style>
-
 </head>
 
-<body class="home-page">
+<body>
 
-  <div class="background">
-    <div class="stars"></div>
-    <div class="glow glow-one"></div>
-    <div class="glow glow-two"></div>
-  </div>
+  <main class="container">
 
-  <main class="question-card">
+    <section id="dateSection">
+      <div class="decoration">📅 💗</div>
+      <p class="small-title">Petite question importante</p>
 
-    <div class="badge">
-      UNE PETITE QUESTION
-    </div>
+      <h1>Aujourd'hui, nous sommes quel jour ?</h1>
 
-    <div>
-      <img
-        src="IMG_7006.jpeg"
-        alt="Une personne spéciale"
-        class="question-photo"
-      >
-    </div>
-
-    <p class="eyebrow">Avant de continuer...</p>
-
-    <h1 class="question-title">
-      Si tu <span>m'aimes ?</span> 🥺
-    </h1>
-
-    <p class="question-description">
-      J'ai quelque chose à te montrer...
-      Mais avant, j'aimerais que tu répondes
-      à une petite question. 🤭❤️
-    </p>
-
-    <button class="main-button" id="loveButton" onclick="revealSurprise()">
-      Si tu m'aimes, tape ici ❤️
-      <span>→</span>
-    </button>
-
-    <section class="reveal" id="surprise">
-
-      <h2>
-        CHYENN LÀ,<br>
-        C'EST TON ANNIVERSAIRE ! 😭❤️
-      </h2>
-
-      <p class="question-description">
-        AHAHA ! Tu pensais que j'avais oublié ? 😭😂
-        Aujourd'hui, le monde célèbre une personne
-        vraiment spéciale. Et cette surprise est pour toi,
-        mon Akissi. ❤️💍
+      <p class="description">
+        Voyons un peu si tu connais bien la date de ce jour spécial. 😊
       </p>
 
-      <p class="heart-message">
-        J'ai préparé quelque chose rien que pour toi...
-      </p>
+      <div class="date-buttons">
+        <button class="date-button" onclick="chooseDate('wrong')">
+          45 décembre 😂
+        </button>
 
-      <button class="gift-button" onclick="openGift()">
-        <span class="gift-icon">🎁</span>
-        <span class="gift-caption">OUVRE TON CADEAU</span>
-        <span>Une surprise t'attend, mon amour ❤️</span>
-      </button>
+        <button class="date-button" onclick="chooseDate('correct')">
+          10 décembre ❤️
+        </button>
+      </div>
 
+      <div class="feedback" id="wrongMessage">
+        😂😂 Tu ne connais pas la date d'aujourd'hui, Chyenne ?
+
+        <br><br>
+        Même les calendriers sont dépassés avec toi !
+
+        <br><br>
+        Allez, essaie encore. ❤️
+      </div>
     </section>
 
-    <p class="signature">Made with love, just for you ♥</p>
+    <section class="welcome" id="welcomeSection">
+      <div class="decoration">🌸 💗 🌸</div>
+
+      <p class="small-title">Ravie de te recevoir</p>
+
+      <h2>Bienvenue, Madame Akissi ❤️</h2>
+
+      <p>
+        Avant toute chose, je voudrais m'excuser pour mon retard.
+        J'aurais aimé que cette petite attention arrive plus tôt,
+        mais l'essentiel, c'est qu'elle soit là aujourd'hui.
+      </p>
+
+      <p>
+        J'ai encore une petite chose à te demander…
+      </p>
+
+      <h1 style="font-size:25px;">
+        Si tu m'aimes, tape ici. ❤️
+      </h1>
+
+      <p>
+        De toute façon, tu n'as pas le choix ! 😂
+      </p>
+
+      <button class="love-button" onclick="goToGift()">
+        Je clique ici ❤️
+      </button>
+    </section>
+
+    <p class="music-info">🎹 Une mélodie rien que pour toi</p>
+
+    <button class="music-button" id="musicButton" onclick="startMusic()">
+      ▶ Relancer la musique
+    </button>
 
   </main>
 
+  <audio id="birthdayMusic" loop preload="auto">
+    <source src="soulprodmusic-happy-birthday-piano-508359.mp3" type="audio/mpeg">
+  </audio>
+
   <script>
-    function revealSurprise() {
-      const surprise = document.getElementById("surprise");
-      const button = document.getElementById("loveButton");
+    const music = document.getElementById("birthdayMusic");
+    const musicButton = document.getElementById("musicButton");
 
-      button.style.display = "none";
-      surprise.classList.add("show");
-
-      setTimeout(() => {
-        surprise.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-      }, 150);
+    // Reprise de la musique si le navigateur l'autorise.
+    async function startMusic() {
+      try {
+        await music.play();
+        musicButton.classList.remove("show");
+      } catch (error) {
+        musicButton.classList.add("show");
+      }
     }
 
-    function openGift() {
+    window.addEventListener("load", () => {
+      startMusic();
+    });
+
+    function chooseDate(answer) {
+      const wrongMessage = document.getElementById("wrongMessage");
+
+      if (answer === "wrong") {
+        wrongMessage.classList.remove("show");
+
+        setTimeout(() => {
+          wrongMessage.classList.add("show");
+        }, 100);
+
+        return;
+      }
+
+      document.getElementById("dateSection").style.display = "none";
+      document.getElementById("welcomeSection").classList.add("show");
+    }
+
+    function goToGift() {
+      try {
+        localStorage.setItem("birthdayMusicTime", music.currentTime);
+        localStorage.setItem("birthdayMusicStarted", "yes");
+      } catch (error) {}
+
       window.location.href = "cadeau.html";
     }
   </script>
 
 </body>
-
 </html>
