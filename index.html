@@ -2,298 +2,332 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff0f5">
-  <title>Une petite surprise ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b30">
+<title>Anniversaire de ma grande sœur</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(145deg, #fff8f5, #ffe5ef, #f8eaff);
-      color: #79546a;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      padding: 22px;
-    }
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  color: #fff;
+  background: linear-gradient(135deg, #101b30, #203858, #101b30);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+}
 
-    .hearts {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
+.container {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  padding: 30px 22px;
+  border: 1px solid rgba(220,190,120,.35);
+  border-radius: 24px;
+  background: rgba(255,255,255,.07);
+  box-shadow: 0 15px 50px rgba(0,0,0,.25);
+}
 
-    .heart {
-      position: absolute;
-      bottom: -40px;
-      color: #f3a9c5;
-      opacity: 0.65;
-      animation: floatUp linear infinite;
-    }
+.screen {
+  display: none;
+  animation: appear .7s ease;
+}
 
-    @keyframes floatUp {
-      from {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-      }
-      15% { opacity: 0.65; }
-      to {
-        transform: translateY(-115vh) rotate(35deg);
-        opacity: 0;
-      }
-    }
+.screen.active {
+  display: block;
+}
 
-    .container {
-      width: 100%;
-      max-width: 430px;
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-    .small-title {
-      font-size: 13px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: #bd829e;
-      margin-bottom: 20px;
-    }
+h1 {
+  color: #f2d28b;
+  font-size: 27px;
+  margin-bottom: 18px;
+}
 
-    h1 {
-      font-family: Georgia, serif;
-      font-size: clamp(27px, 7vw, 36px);
-      font-weight: normal;
-      color: #a65f82;
-      margin-bottom: 12px;
-    }
+p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  color: #f1f3f7;
+}
 
-    .intro {
-      font-size: 15px;
-      line-height: 1.7;
-      color: #947286;
-      margin-bottom: 32px;
-    }
+.small {
+  color: #d9c18c;
+  font-size: 14px;
+}
 
-    .envelope-button {
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      display: block;
-      margin: 0 auto 22px;
-      transition: transform 0.3s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
+button {
+  width: 100%;
+  max-width: 330px;
+  padding: 15px 18px;
+  margin: 9px auto;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f4d99c, #c69b4d);
+  color: #17243a;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
 
-    .envelope-button:active {
-      transform: scale(0.94);
-    }
+button:active {
+  transform: scale(.97);
+}
 
-    .envelope {
-      width: 190px;
-      height: 135px;
-      position: relative;
-      background: #f5b9cf;
-      border-radius: 8px;
-      box-shadow: 0 15px 35px rgba(190, 112, 151, 0.22);
-      overflow: hidden;
-    }
+button.secondary {
+  background: rgba(255,255,255,.12);
+  color: white;
+  border: 1px solid rgba(255,255,255,.25);
+}
 
-    .envelope::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: #f9d2df;
-      clip-path: polygon(0 0, 50% 58%, 100% 0);
-      z-index: 2;
-    }
+.envelope {
+  width: 190px;
+  height: 125px;
+  margin: 30px auto;
+  background: #e8c77e;
+  position: relative;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0,0,0,.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #24334b;
+  font-size: 40px;
+}
 
-    .envelope::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: #efabc4;
-      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-      z-index: 3;
-    }
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 95px solid transparent;
+  border-right: 95px solid transparent;
+  border-top: 70px solid #f7dfa9;
+  z-index: 1;
+}
 
-    .seal {
-      position: absolute;
-      z-index: 4;
-      top: 48px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #fff5f7;
-      color: #d77d9f;
-      display: grid;
-      place-items: center;
-      font-size: 21px;
-      box-shadow: 0 3px 8px rgba(150, 80, 110, 0.15);
-    }
+.envelope span {
+  position: relative;
+  z-index: 2;
+  margin-top: 35px;
+}
 
-    .click-text {
-      font-size: 13px;
-      color: #b47b98;
-      margin-bottom: 30px;
-    }
+.photo {
+  width: 100%;
+  max-width: 300px;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 4px solid #e8c77e;
+  margin: 15px auto 22px;
+  display: block;
+}
 
-    .message {
-      display: none;
-      animation: appear 0.8s ease both;
-    }
+#letter {
+  text-align: left;
+  white-space: pre-line;
+  line-height: 1.9;
+  font-size: 16px;
+  color: #fff;
+  min-height: 100px;
+}
 
-    .message.show {
-      display: block;
-    }
+.gold {
+  color: #f2d28b;
+  font-weight: bold;
+}
 
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+#wrongMessage {
+  color: #ffcf9b;
+  font-weight: bold;
+  margin-top: 12px;
+  min-height: 25px;
+}
 
-    .birthday-question {
-      font-family: Georgia, serif;
-      font-size: 27px;
-      line-height: 1.5;
-      color: #a65f82;
-      margin: 12px 0;
-    }
-
-    .birthday-subtitle {
-      font-size: 15px;
-      color: #947286;
-      line-height: 1.7;
-      margin-bottom: 25px;
-    }
-
-    .continue-button {
-      border: none;
-      border-radius: 30px;
-      padding: 14px 28px;
-      background: linear-gradient(100deg, #e9a6c1, #d98eaf);
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      box-shadow: 0 7px 18px rgba(190, 112, 151, 0.2);
-      cursor: pointer;
-    }
-
-    .continue-button:active {
-      transform: scale(0.97);
-    }
-
-    .music-note {
-      font-size: 12px;
-      color: #b58ba1;
-      margin-top: 22px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-      }
-    }
-  </style>
+footer {
+  color: #b9c3d2;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
 </head>
 
 <body>
 
-  <div class="hearts" id="hearts"></div>
+<audio id="birthdayMusic"
+  src="soulprodmusic-happy-birthday-piano-508359.mp3"
+  loop preload="auto"></audio>
 
-  <main class="container">
-    <p class="small-title">Une petite attention pour toi</p>
+<div class="container">
 
-    <h1>J'ai quelque chose pour toi…</h1>
+  <!-- ÉCRAN 1 : ENVELOPPE -->
+  <section id="screen1" class="screen active">
+    <p class="small">UNE PETITE SURPRISE VOUS ATTEND...</p>
+    <h1>Pour ma grande sœur ❤️</h1>
+    <p>J'ai quelque chose pour vous, Madame Bamba.</p>
 
-    <p class="intro" id="intro">
-      Avant de découvrir ta surprise, ouvre cette petite enveloppe. ❤️
+    <div class="envelope" onclick="openEnvelope()">
+      <span>✉</span>
+    </div>
+
+    <p class="small">Touchez l'enveloppe pour l'ouvrir</p>
+  </section>
+
+  <!-- ÉCRAN 2 : MESSAGE -->
+  <section id="screen2" class="screen">
+    <h1>Bonjour ma grande sœur !</h1>
+    <p>
+      Bonjour ma grande sœur chérie d'amour. ❤️
+      <br><br>
+      J'espère que tu vas bien et que tu as bien dormi.
+      <br><br>
+      J'ai une petite question à te poser avant de continuer...
     </p>
+    <button onclick="showScreen('screen3')">Je suis prête !</button>
+  </section>
 
-    <button class="envelope-button" id="envelopeButton" onclick="openEnvelope()"
-      aria-label="Ouvrir l'enveloppe">
-      <div class="envelope">
-        <div class="seal">♥</div>
-      </div>
+  <!-- ÉCRAN 3 : QUESTION -->
+  <section id="screen3" class="screen">
+    <p class="small">PETIT TEST DE CONNAISSANCE 😂</p>
+    <h1>Une petite question...</h1>
+    <p>Quel est le nom de ton frère chéri ?</p>
+
+    <button onclick="wrongAnswer()">
+      Gue Wohi Wilfried
     </button>
 
-    <p class="click-text" id="clickText">Appuie sur l'enveloppe pour l'ouvrir</p>
+    <button onclick="correctAnswer()">
+      Gue Gba Komi Jean Louis
+    </button>
 
-    <section class="message" id="message">
-      <p class="birthday-question">
-        Apparemment, c'est ton anniversaire ? 🎂
-      </p>
+    <div id="wrongMessage"></div>
+  </section>
 
-      <p class="birthday-subtitle">
-        C'est bien pour toi ? Parce que j'ai une petite surprise à te faire découvrir… ❤️
-      </p>
+  <!-- ÉCRAN 4 : FÉLICITATIONS -->
+  <section id="screen4" class="screen">
+    <p class="small">RÉPONSE CORRECTE !</p>
+    <h1>Félicitations, Madame Bamba ! 🎉</h1>
+    <p>
+      Vous avez trouvé la bonne réponse !
+      <br><br>
+      Vous êtes une femme très belle et très intelligente.
+      Je vous admire énormément, ma grande sœur chérie.
+      <br><br>
+      Vous avez réussi le test. Maintenant, votre cadeau vous attend !
+    </p>
+    <button onclick="showScreen('screen5')">
+      Réclamer mon cadeau 🎁
+    </button>
+  </section>
 
-      <button class="continue-button" onclick="goNext()">
-        Découvrir la suite
-      </button>
+  <!-- ÉCRAN 5 : CADEAU -->
+  <section id="screen5" class="screen">
+    <p class="small">UNE ATTENTION POUR VOUS</p>
+    <h1>Joyeux anniversaire, grande sœur ! 🎂</h1>
+    <p>
+      Aujourd'hui est un jour spécial.
+      Voici votre petite surprise...
+    </p>
+    <button onclick="revealGift()">Découvrir mon cadeau</button>
+  </section>
 
-      <p class="music-note">Une petite mélodie rien que pour toi. 🎹</p>
-    </section>
-  </main>
+  <!-- ÉCRAN 6 : PHOTO ET TEXTE -->
+  <section id="screen6" class="screen">
+    <h1>Joyeux anniversaire, Madame Bamba !</h1>
 
-  <audio id="birthdayMusic" loop preload="auto">
-    <source src="soulprodmusic-happy-birthday-piano-508359.mp3" type="audio/mpeg">
-  </audio>
+    <img src="IMG_7034.jpeg" alt="Photo de Chantal" class="photo">
 
-  <script>
-    const music = document.getElementById("birthdayMusic");
-    const envelopeButton = document.getElementById("envelopeButton");
-    const message = document.getElementById("message");
+    <p id="letter"></p>
 
-    function openEnvelope() {
-      music.play().then(() => {
-        // La musique commence après le clic de la visiteuse.
-      }).catch(() => {
-        alert("Appuie encore une fois pour lancer la musique ❤️");
-      });
+    <footer>
+      Merci beaucoup, ma grande sœur chérie d'amour. ❤️
+      <br>
+      Et affaire d'ordinateur là... 😂
+    </footer>
+  </section>
 
-      envelopeButton.style.display = "none";
-      document.getElementById("intro").style.display = "none";
-      document.getElementById("clickText").style.display = "none";
-      message.classList.add("show");
+</div>
+
+<script>
+const music = document.getElementById("birthdayMusic");
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+}
+
+function openEnvelope() {
+  music.play().catch(() => {
+    alert("Touchez à nouveau l'enveloppe pour lancer la musique.");
+  });
+
+  showScreen("screen2");
+}
+
+function wrongAnswer() {
+  document.getElementById("wrongMessage").textContent =
+    "Hum, ma grande sœur ! 😤😂 Ce n'est pas la bonne réponse. Réessaie !";
+}
+
+function correctAnswer() {
+  showScreen("screen4");
+}
+
+function revealGift() {
+  showScreen("screen6");
+  startTyping();
+}
+
+const birthdayText = `Ma grande sœur chérie d'amour,
+
+En ce jour particulier, je tiens à te souhaiter un très joyeux anniversaire ! 🎂
+
+Que cette nouvelle année de ta vie soit remplie de bonheur, de santé, de paix et de réussite.
+
+Que Dieu veille sur toi, te protège chaque jour et t'accorde tout ce que ton cœur désire.
+
+Je veux que tu saches que je t'admire énormément. Merci pour ta présence, ton affection et tout ce que tu représentes.
+
+Reste cette femme courageuse, belle et intelligente que nous connaissons.
+
+Profite pleinement de ta journée, Madame Bamba. Tu mérites beaucoup de bonheur.
+
+Joyeux anniversaire, ma grande sœur ! ❤️`;
+
+function startTyping() {
+  const letter = document.getElementById("letter");
+  let i = 0;
+
+  letter.textContent = "";
+
+  function type() {
+    if (i < birthdayText.length) {
+      letter.textContent += birthdayText.charAt(i);
+      i++;
+      setTimeout(type, 22);
     }
+  }
 
-    function goNext() {
-      window.location.href = "question.html";
-    }
-
-    // Petits cœurs qui flottent doucement
-    const heartsContainer = document.getElementById("hearts");
-
-    for (let i = 0; i < 22; i++) {
-      const heart = document.createElement("span");
-      heart.className = "heart";
-      heart.textContent = "♥";
-      heart.style.left = Math.random() * 100 + "%";
-      heart.style.fontSize = (12 + Math.random() * 17) + "px";
-      heart.style.animationDuration = (9 + Math.random() * 10) + "s";
-      heart.style.animationDelay = (Math.random() * 10) + "s";
-      heartsContainer.appendChild(heart);
-    }
-  </script>
+  type();
+}
+</script>
 
 </body>
 </html>
